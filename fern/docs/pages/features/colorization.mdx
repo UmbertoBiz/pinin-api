@@ -1,27 +1,114 @@
 ---
-title: Colorization
-subtitle: Bring natural color to black-and-white photos
-description: Pinin adds natural, historically plausible color to black-and-white and sepia photos.
+title: AI Photo Colorization — Colorize Black-and-White Photos
+sidebar-title: Colorization
+subtitle: How Pinin infers natural, historically plausible color for black-and-white and sepia photos
+description: Colorize black-and-white and sepia photos with AI. How Pinin infers color from era, film stock, toning and light, where it fails, and what colorization costs.
 ---
 
-Pinin's colorization adds natural, historically plausible color to black-and-white photos. The AI infers realistic skin tones, clothing, and backgrounds while keeping the subject faithful to the original.
+Pinin's AI colorization adds natural, historically plausible color to black-and-white and sepia photos. The model infers color from era, film stock, toning, light, and subject matter.
 
-## How to colorize a photo
+<Note>
+A monochrome photo never recorded hue. Colorization can't recover color that was never captured — it proposes a plausible palette.
+</Note>
+
+| Spec | Value |
+| --- | --- |
+| Input ceiling | 8,192 px per side, 50 MB |
+| Supported formats | JPEG, PNG, TIFF, BMP, WebP, GIF |
+| Cost | First photo free, then \$1.50 per credit (1 credit per render) |
+| Modes | `colorization` (color only) or `all-in-one` (repair and color) |
+
+## How does AI photo colorization work?
+
+The model reads the evidence in the frame and picks the most plausible color for each region. Each kind of evidence has its own failure mode.
+
+| Evidence | What the model reads | Where it fails |
+| --- | --- | --- |
+| Era calibration | Clothing, hairstyles, furniture, and vehicle shapes date the frame | A costume drama, or a period photo taken late, gives the wrong decade |
+| Film stock chemistry | Kodachrome gives deep reds and blues (dye couplers added during development); Agfacolor and Anscochrome are cooler, less stable, and fade toward magenta; Ektachrome is sharper, cooler, and cyan-skewed; Kodacolor is warm and saturated, with strong yellows and oranges | A black-and-white print carries no stock information, so the model falls back on era alone |
+| Toning | Sepia is sulphide toning — brown, and ages predictably; selenium gives plum-purple; gold gives blue-black. On hand-tinted originals the model follows the paint, because paint is data | A botanically wrong green on a hand-tinted leaf is a human error from 1930, faithfully preserved |
+| Hair and skin priors | The strongest priors, with the least evidence | A ruddy complexion, a suntan, dyed hair, or a non-European face in an unfamiliar stock produces a confident wrong guess |
+| Light direction and color temperature | Shadows and highlights hold geometry, so the model infers direct sun, open shade, tungsten, or flash | Mixed lighting breaks the inference |
+| Semantic context | Grass, brick, sky, navy uniforms, and wedding dresses have strong priors | The classic error: a military uniform colored by the nationality prior, not the evidence |
+
+### Film era palette reference
+
+| Period | Dominant stocks | Palette tendency |
+| --- | --- | --- |
+| 1900–1930 | Orthochromatic plates, nitrate film, hand-tinting | Cool blues render dark, reds pale; tinted prints carry real but uneven color |
+| 1935–1950 | Kodachrome, Agfacolor, Dufaycolor | Deep saturated reds and blues, dark greens; Agfacolor cooler and less stable |
+| 1950–1965 | Ektachrome, Anscochrome, Ferrania | Sharper, cooler, cyan-skewed; early Ektachrome fades toward magenta |
+| 1965–1980 | Kodacolor, Ektacolor, Agfacolor CNS | Warm and saturated, strong yellows and oranges |
+| 1980–2000 | Kodak Gold, Fujicolor, Agfa Optima | Gold warms; Fuji skews green; Agfa leans magenta |
+| After 2000 | Digital sensors | Neutral; color is a rendering choice |
+
+## How do I colorize a black-and-white photo?
 
 <Steps>
-  <Step title="Upload your photo">
-    Upload a black-and-white photo to [Pinin](https://pinin.ai).
+  <Step title="Restore first if the photo is damaged">
+    Fading misleads era inference, and stains pick up color. Repair the photo with [AI photo restoration](/features/restoration) first, or use **All-in-one**.
   </Step>
-  <Step title="Choose a mode">
-    Select **Colorization** to add color only, or **All-in-one** to repair damage and colorize in one pass.
+  <Step title="Upload and choose Colorization">
+    Upload the scan to [Pinin](https://pinin.ai) — 600 DPI or higher, see [scanning tips](/getting-started/supported-formats#how-should-i-scan-old-photos) — and choose **Colorization**.
   </Step>
-  <Step title="Download">
-    Download the colorized photo at full resolution, with no watermark.
+  <Step title="Check the result at 100%">
+    Compare skin, uniforms, and painted areas against what you know about the photo before you share or print it.
   </Step>
 </Steps>
 
-## Tips
+## Where does AI colorization fail?
 
-- Repair damage before or alongside colorization. Scratches and stains can pick up color and become more visible.
-- Use the manual color, light, and contrast controls to adjust the result to your taste.
-- Start from a high-quality scan. See [Scanning tips](/getting-started/supported-formats#scanning-tips).
+- **Skin tones outside the training distribution** drift toward an average.
+- **Military uniforms** follow the nationality prior, not the evidence in the frame.
+- **Hand-tinted originals** may have genuine paint overridden.
+
+Every pixel comes back colored, whether the evidence was strong or absent. Errors look like successes.
+
+## How do I correct a color the model got wrong?
+
+Re-running rarely changes a confident guess. Change the evidence instead:
+
+1. **Crop out misleading props** that push the model toward the wrong era or palette.
+2. **Restore damage first**, so fading and stains don't mislead it.
+3. **Supply the decade** if you know it.
+4. **For one wrong object**, correct it by hand in an image editor.
+
+## Is colorized output suitable for archives?
+
+Keep the monochrome original as the master. A colorized output is an access copy — clearly labelled, and never the master.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How accurate is AI photo colorization?">
+    It's a plausible reconstruction, not a record. It's usually right about grass, sky, and clothing, and wrong with confidence when the true color was unusual.
+  </Accordion>
+  <Accordion title="Can I correct a colour the model got wrong?">
+    Re-running rarely changes it. Crop out misleading props, restore damage first, or correct the object by hand in an image editor.
+  </Accordion>
+  <Accordion title="Will skin tones look natural?">
+    Usually, when the face is well lit and inside the training distribution. Backlit faces, deep shadows, and non-European features in an unfamiliar film stock drift toward an average.
+  </Accordion>
+  <Accordion title="Does colorization work on faded or damaged photos?">
+    It works better on a restored file. Fading misleads era inference, so restore the photo first, then colorize it.
+  </Accordion>
+  <Accordion title="Is colorized output suitable for archives?">
+    Only as a clearly labelled access copy. Never overwrite the monochrome original.
+  </Accordion>
+  <Accordion title="Can AI colorize a sepia photo?">
+    Yes. Sepia toning tells the model the era. Supply the decade too if you know it.
+  </Accordion>
+  <Accordion title="How much does photo colorization cost?">
+    The first photo is free, with no card required. After that it's \$1.50 per credit, \$4.99 for 5, \$16.99 for 20, or from \$12/month on a subscription.
+  </Accordion>
+  <Accordion title="What file formats does Pinin colorization support?">
+    JPEG, PNG, TIFF, BMP, WebP, and GIF, up to 50 MB and 8,192 px per side.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [AI photo restoration for scratches, tears, and stains](/features/restoration)
+- [Restoring faded vintage prints](/restoration-guide/faded-vintage)
+- [Choosing a restoration mode](/api-reference/modes)
+- [Pinin pricing plans and credits](/pricing/plans)

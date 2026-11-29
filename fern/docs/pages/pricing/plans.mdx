@@ -1,57 +1,84 @@
 ---
-title: Plans overview
-subtitle: Start free, then choose a plan that fits how many photos you restore
-description: Compare Pinin's free tier and subscription plans — Giotto, Botticelli, Da Vinci, and Enterprise.
+title: Pinin Pricing — AI Photo Restoration Plans and Prices
+sidebar-title: Plans Overview
+subtitle: Start free, then choose a plan or pay per photo
+description: "Pinin pricing: first photo free, then $1.50 per credit or plans from $12/month. Compare Giotto, Botticelli, Da Vinci and Enterprise credits and features."
 ---
 
-Every Pinin account starts with one free restoration. When you need more, choose a monthly subscription or buy [credit packs](/pricing/credit-packs) as you go.
+Every Pinin account starts with one free restoration. After that, pay per photo with [credit packs](/pricing/credit-packs) or choose a monthly subscription.
 
 <Info>
-**1 credit = 1 photo restoration.** Credits are consumed only on a successful restoration and refunded if processing fails.
+**1 credit = 1 photo restoration**, regardless of mode. Credits are consumed only on a successful restoration and refunded automatically if processing fails.
 </Info>
 
-## Free
+## How much does Pinin cost?
 
-Try Pinin with no commitment:
+| Option | Price | Credits | Best for |
+| --- | --- | --- | --- |
+| Free | \$0 | 1 restoration | Trying Pinin |
+| Single credit | \$1.50 | 1 | An occasional photo |
+| Giotto Personal | \$15/mo, or \$12/mo billed annually | 40/month | Families restoring a few photos a month |
+| Botticelli Professional | \$40/mo, or \$32/mo billed annually | 140/month | Photographers and creators |
+| Da Vinci Studio | \$90/mo, or \$72/mo billed annually | 400/month | Studios and agencies |
+| Enterprise | \$299/mo, or \$249/mo billed annually | 1,500/month | API integrations |
 
-- 1 restoration
-- No watermark
+## Compare subscription plans
+
+All subscription plans include monthly credits, priority processing, commercial rights, and batch mode.
+
+| Feature | Giotto | Botticelli <Badge intent="success">Most loved</Badge> | Da Vinci | Enterprise |
+| --- | --- | --- | --- | --- |
+| Monthly price | \$15 | \$40 | \$90 | \$299 |
+| Annual price (per month) | \$12 | \$32 | \$72 | \$249 |
+| Credits per month | 40 | 140 | 400 | 1,500 |
+| Images per batch run | 30 | 50 | 150 | 500 (API) |
+| Renders in flight | 5 | 25 | 75 | 24 (API) |
+| Top-up discount | — | 10% | 20% | — |
+| Commercial rights | Yes | Yes | Yes | Yes |
+| Account manager | — | — | Yes | — |
+| REST API and webhooks | — | — | — | Yes |
+| Per-key limits, usage analytics, request logs | — | — | — | Yes |
+| Priority support | — | — | — | Yes |
+
+Subscription credits reset every month and don't roll over.
+
+## What's included in the free plan?
+
+- 1 restoration with no watermark
 - No credit card required
 - Personal use only
 - Low queue priority
 
-## Subscription plans
+## How can I pay?
 
-All subscription plans include monthly credits, priority processing, commercial rights, and batch mode.
+Payments are processed by Stripe. Pinin accepts all major cards, Apple Pay, Google Pay, Klarna, and bank transfer.
 
-| Plan | Monthly | Billed annually | Credits per month | Extras |
-| --- | --- | --- | --- | --- |
-| **Giotto** Personal | $15/mo | $12/mo | 40 | — |
-| **Botticelli** Professional <Badge intent="success">Most loved</Badge> | $40/mo | $32/mo | 140 | 10% discount on top-ups |
-| **Da Vinci** Studio | $90/mo | $72/mo | 400 | 20% discount on top-ups, account manager |
-| **Enterprise** | $299/mo | $249/mo | 1,500 | Full REST API, webhooks, per-key limits, usage analytics, request logs, priority support |
+## FAQ
 
-Subscription credits reset every month and don't roll over.
+<AccordionGroup>
+  <Accordion title="How much does Pinin cost?">
+    Your first photo is free. After that, credits cost \$1.50 each, or you can subscribe from \$12/month billed annually (Giotto, 40 credits). Botticelli is \$32/month, Da Vinci \$72/month, and Enterprise \$249/month, all billed annually.
+  </Accordion>
+  <Accordion title="Is Pinin free?">
+    Your first restoration is free, with no watermark and no credit card required. The free tier is for personal use only.
+  </Accordion>
+  <Accordion title="Do unused subscription credits roll over?">
+    No. Subscription credits reset every month.
+  </Accordion>
+  <Accordion title="Which plan includes the API?">
+    Only Enterprise: \$299/month, or \$249/month billed annually, with 1,500 credits per month.
+  </Accordion>
+  <Accordion title="Do subscription plans include commercial rights?">
+    Yes. All subscription plans include commercial rights. The free tier and credit packs are for personal use only.
+  </Accordion>
+  <Accordion title="Do I pay for failed restorations?">
+    No. Credits are consumed only on a successful restoration and refunded automatically on failure.
+  </Accordion>
+</AccordionGroup>
 
-## Which plan is right for me?
+## Related pages
 
-<CardGroup cols={2}>
-  <Card title="Giotto Personal" icon="fa-solid fa-house">
-    Restoring a family album or a few photos a month.
-  </Card>
-  <Card title="Botticelli Professional" icon="fa-solid fa-star">
-    Photographers and creators restoring photos for clients.
-  </Card>
-  <Card title="Da Vinci Studio" icon="fa-solid fa-building">
-    Studios and agencies with high monthly volume.
-  </Card>
-  <Card title="Enterprise" icon="fa-solid fa-code" href="/api-reference/overview">
-    Teams integrating Pinin into their own products through the API.
-  </Card>
-</CardGroup>
-
-## Payment
-
-Payments are processed securely by Stripe. Pinin accepts all major cards, Apple Pay, Google Pay, Klarna, and bank transfer.
-
-Need more than 1,500 credits a month or custom terms? See [Volume pricing](/enterprise/volume-pricing).
+- [Credit packs and per-photo prices](/pricing/credit-packs)
+- [Pricing FAQ](/pricing/faq)
+- [Volume pricing for businesses](/enterprise/volume-pricing)
+- [Pinin API overview](/api-reference/overview)

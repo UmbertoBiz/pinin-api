@@ -1,30 +1,106 @@
 ---
-title: Batch processing
-subtitle: Restore up to 500 photos at once
-description: Restore entire albums and archives with Pinin's batch processing.
+title: Batch Photo Restoration — Restore an Entire Album at Once
+sidebar-title: Batch Processing
+subtitle: One mode applied to many files across a worker pool, with failed renders refunded
+description: "Bulk photo restoration with Pinin: images per run by plan, what 400 renders cost, a five-step album workflow, and how failures, filenames and EXIF are handled."
 ---
 
-Batch processing lets you restore an entire album or family archive in one go instead of one photo at a time.
+A batch is one restoration mode applied to many files across a worker pool. It's how you restore a whole album so it comes back looking like an album.
 
-## How batch processing works
+## How does batch photo restoration work?
+
+| Rule | Details |
+| --- | --- |
+| Cost | One credit per render |
+| Modes | One mode per run |
+| Failures | Failed renders are refunded without stopping the queue |
+| Originals | Never modified — renders arrive as new files |
+| Filenames | Preserved |
+| EXIF | Not preserved — each rendered file is a new image |
+
+## How many photos can I process at once?
+
+| Tier | Images per run | Renders in flight | Credits per month |
+| --- | --- | --- | --- |
+| Free | 20 | 1 | — |
+| Giotto | 30 | 5 | 40 |
+| Botticelli | 50 | 25 | 140 |
+| Da Vinci | 150 | 75 | 400 |
+| Enterprise (API) | 500 per batch | 24 | 1,500 |
+
+Your tier changes queue depth, not price per photo. For API batches, see [API rate limits](/api-reference/rate-limits).
+
+## How much does it cost to restore 400 photos?
+
+| Route | Cost per render | 400 renders |
+| --- | --- | --- |
+| Single credits | \$1.50 | \$600 |
+| 20-credit pack (\$16.99) | ~\$0.85 | \$340 |
+| 100-credit pack | \$0.60 | \$240 |
+| Da Vinci annual plan | ~\$0.19 | ~\$76 |
+
+## How do I restore an entire photo album?
 
 <Steps>
-  <Step title="Upload your photos">
-    Drop up to 500 photos into [Pinin](https://pinin.ai) at once.
+  <Step title="Scan">
+    Scan prints at 600 DPI and 35 mm film at 3,200–4,000 DPI. Keep the masters outside the tool permanently.
   </Step>
-  <Step title="Restore">
-    Pinin restores every photo in the batch automatically.
+  <Step title="Sort">
+    Sort by era, film stock, and problem before processing. Each group is one run with one mode.
   </Step>
-  <Step title="Download the album">
-    Download all of the restored photos in one go, at full resolution and with no watermark.
+  <Step title="Run a sample of 10">
+    Look at the results at 100%, not as thumbnails. Look at three together to check consistency.
+  </Step>
+  <Step title="Run the remainder">
+    Spot-check as it goes. A failed render returns its credit and the queue continues.
+  </Step>
+  <Step title="Download within 30 days">
+    Download before the 30-day retention window ends. Renders arrive as new files; originals are never modified.
   </Step>
 </Steps>
 
-## Availability and credits
+## How do I get consistent results across a set?
 
-- Batch mode is included in all [subscription plans](/pricing/plans).
-- Each photo in a batch uses 1 credit. Credits are only consumed on a successful restoration and are refunded if processing fails.
+One mode across a set produces coherent results. Split the set by era and film stock and run each group separately. Keep the originals alongside the results if you file by date, because EXIF isn't carried over.
 
-<Tip>
-Restoring a large archive programmatically? The [Pinin API](/api-reference/overview) supports batches of 500 photos, with up to 24 restorations in flight at a time.
-</Tip>
+## When should you not use batch processing?
+
+- **Files from different sources with different problems** — sort them into separate runs.
+- **Exceptional frames** — run them alone.
+- **Sets that need different jobs** — each run uses one mode.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How many photos can I process at once with Pinin?">
+    20 per run on Free, 30 on Giotto, 50 on Botticelli, and 150 on Da Vinci. The tier changes queue depth, not the price per photo. The Enterprise API accepts 500 photos per batch.
+  </Accordion>
+  <Accordion title="Can I use different restoration modes in one batch?">
+    No. Each run uses one mode. Split the set by what it needs and run separate batches.
+  </Accordion>
+  <Accordion title="What happens if one image fails mid-batch?">
+    The queue continues. The failed render is reported separately and its credit is returned, and the worker pool keeps the rest in flight.
+  </Accordion>
+  <Accordion title="Is batch processing cheaper per photo?">
+    No. Every render costs one credit. Batch saves attention, not money — a lower price per photo comes from credit packs or a subscription.
+  </Accordion>
+  <Accordion title="Are filenames and EXIF data preserved in batch?">
+    Filenames are preserved. EXIF isn't, because each rendered file is a new image. Keep the originals alongside the results if you file by date.
+  </Accordion>
+  <Accordion title="How long does a batch of 400 photos take?">
+    On Da Vinci, with 75 renders in flight, 400 images run in about 6 waves. Start with a sample of 10 before committing credits.
+  </Accordion>
+  <Accordion title="What is bulk photo restoration?">
+    One mode applied consistently to a set, so an album comes back looking like an album. Pinin handles up to 150 images per run.
+  </Accordion>
+  <Accordion title="How do I restore an entire photo album?">
+    Sort the photos by era and damage type, run a 10-image sample first, then queue the remainder in runs of your tier's maximum. Download each run within 30 days.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [Restoring ancestry and family archive photos](/restoration-guide/ancestry-photos)
+- [Pinin pricing plans and monthly credits](/pricing/plans)
+- [Credit packs and per-photo prices](/pricing/credit-packs)
+- [Batch processing through the Pinin API](/api-reference/rate-limits)

@@ -1,25 +1,51 @@
 ---
-title: Credits & billing
-subtitle: How API usage is charged
-description: How the Pinin API charges credits for restoration jobs.
+title: Pinin API Credits and Billing — How API Calls Are Charged
+sidebar-title: Credits & Billing
+subtitle: One credit per image, charged on settlement, refunded on failure
+description: "Pinin API billing: one credit per image per job, regardless of mode. Charged on settlement, refunded on failure. Enterprise plan includes 1,500 credits/month."
 ---
 
-API usage is billed in credits from your [Enterprise plan](/pricing/plans), which includes 1,500 credits per month.
+API jobs use the same credit system as the web app. One credit = one image restoration, regardless of which [mode](/api-reference/modes) you choose.
 
-## How credits are charged
+## When is a credit charged?
 
-| Rule | Details |
+| Event | Credit behavior |
 | --- | --- |
-| Cost per job | 1 credit per image, regardless of mode |
-| When you're charged | On job settlement |
-| Failed jobs | Refunded automatically on processing failure |
-| Rejected requests | Free — requests rejected before entering the queue cost nothing |
+| Job submitted and queued | No charge yet |
+| Job rejected before queue entry | No charge |
+| Job settles successfully | One credit charged |
+| Job fails during processing | Credit refunded automatically |
+| Request refused (rate limit) | No charge |
 
-## Control spend
+## How many credits does the Enterprise plan include?
 
-- Set a **monthly credit cap per API key** to limit what each integration can spend.
-- Track consumption with **usage analytics** and [request logs](/api-reference/request-logs).
+The [Enterprise plan](/pricing/plans) — \$299/month, or \$249/month billed annually — includes 1,500 credits a month. API jobs and web app restorations draw from the same balance. Credits don't roll over from month to month.
 
-<Note>
-Subscription credits reset monthly and don't roll over. Need more volume? See [Volume pricing](/enterprise/volume-pricing).
-</Note>
+## What if I run out of credits?
+
+Buy top-up credits in the [developer console](https://pinin.ai/developers/) if you use your monthly allocation before the next billing cycle. To limit spend, set a monthly credit cap on each API key — see [per-key controls](/api-reference/authentication#per-key-controls). For more than 1,500 credits a month, see [volume pricing](/enterprise/volume-pricing).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How much does a Pinin API call cost?">
+    One credit per image per job, regardless of mode. The Enterprise plan includes 1,500 credits a month (\$249/month billed annually). Additional credits are available as top-ups.
+  </Accordion>
+  <Accordion title="When is a credit charged for an API job?">
+    On settlement — when the job completes successfully, not on submission. The credit is refunded automatically if processing fails.
+  </Accordion>
+  <Accordion title="What if a Pinin API job fails?">
+    The credit is refunded automatically, with no action needed. The failed job appears in the request log with its status and request ID.
+  </Accordion>
+  <Accordion title="Do API credits and web app credits share the same balance?">
+    Yes. API jobs and web app restorations draw from the same monthly credit balance. The Enterprise plan includes 1,500 credits a month for both.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [API request logs and credit outcomes](/api-reference/request-logs)
+- [API rate limits and batch capacity](/api-reference/rate-limits)
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [Pinin pricing plans](/pricing/plans)
+- [Volume pricing for high-volume restoration](/enterprise/volume-pricing)

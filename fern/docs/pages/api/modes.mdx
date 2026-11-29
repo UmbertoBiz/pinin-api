@@ -1,28 +1,68 @@
 ---
-title: Modes
-subtitle: Choose how the API restores each image
-description: Restoration modes supported by the Pinin API.
+title: Pinin API Restoration Modes — Choosing the Right Mode
+sidebar-title: Restoration Modes
+subtitle: Five modes for automatic repair, dust and scratches, blur, colorization, and upscaling
+description: The Pinin API offers five restoration modes. Choose all-in-one for automatic detection, or pick a specific mode for dust, blur, colorization or upscaling.
 ---
 
-Set the `mode` field on each [restoration request](/api-reference/endpoints/create-restoration) to choose how Pinin processes the image. Every mode costs 1 credit per image.
+The `mode` parameter on [POST /restorations](/api-reference/endpoints/create-restoration) tells the API which restoration operation to apply. Each job uses one mode, and every job costs one credit regardless of mode.
 
-| Mode | What it does | Use it for |
+## Which Pinin API restoration modes are available?
+
+| Mode | Value | When to use | What it does |
+| --- | --- | --- | --- |
+| All-in-one | `all-in-one` | Unknown or mixed damage; let the API decide | Automatically detects the damage type and applies the appropriate corrections. Best default |
+| Dust & scratches | `dust-and-scratches` | Surface marks, spots, and fine scratches only | Spots and inpaints surface marks without regenerating the rest of the frame |
+| Deblur & upscale | `deblur-upscale` | Soft, defocused, or low-resolution prints | Reconstructs structure the softness overwrote and raises resolution |
+| Colorization | `colorization` | Black-and-white or sepia photos | Infers a plausible color palette from era, film stock, toning, and subject matter |
+| Upscale | `upscale` | Clean but too small for print | Raises the pixel count and infers the difference; no damage correction applied |
+
+## When should I use all-in-one?
+
+When you're processing a mixed archive where the damage varies from image to image. All-in-one is the safest default: the model detects the damage and applies the appropriate corrections automatically.
+
+## When should I use a specific mode?
+
+When you know the damage type. A specific mode is more precise and avoids corrections the image doesn't need — a clean black-and-white photo needs `colorization`, not dust removal.
+
+| If your photo is… | Use | Learn more |
 | --- | --- | --- |
-| `all-in-one` | Full automatic restoration: repairs damage, fading, and discoloration | Most photos; the best default |
-| `dust-and-scratches` | Removes dust, specks, and surface scratches | Photos in good condition with light surface damage |
-| `deblur-upscale` | Sharpens blur and increases resolution | Blurry, soft, or low-resolution photos |
-| `colorization` | Adds natural, historically plausible color | Black-and-white photos |
-| `upscale` | Increases resolution up to 4K without other changes | Clean photos that are too small |
+| Torn, water-stained, mouldy, or faded | `all-in-one` | [Torn photos](/restoration-guide/torn-prints), [water damage](/restoration-guide/water-damage) |
+| Clean except for dust and scratches | `dust-and-scratches` | [AI photo restoration](/features/restoration) |
+| Blurry from camera shake or soft focus | `deblur-upscale` | [Blurry photos](/restoration-guide/blurry) |
+| Black and white or sepia | `colorization` | [AI photo colorization](/features/colorization) |
+| Sharp and clean, but too small to print | `upscale` | [Pixelated photos](/restoration-guide/pixelated) |
 
-## Example
+## Example request
 
 ```json
 {
-  "image_url": "https://example.com/family-photo.jpg",
+  "image_url": "https://example.com/photo.jpg",
   "mode": "colorization"
 }
 ```
 
-<Tip>
-Not sure which mode to use? Start with `all-in-one`. The [Restoration guide](/restoration-guide/torn-prints) recommends a mode for each type of damage.
-</Tip>
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What restoration modes does the Pinin API support?">
+    Five: `all-in-one`, `dust-and-scratches`, `deblur-upscale`, `colorization`, and `upscale`. Each job uses one mode and costs one credit, regardless of mode.
+  </Accordion>
+  <Accordion title="Which Pinin API mode should I use for a black-and-white photo?">
+    Use `colorization`. It infers a plausible color palette from era, film stock, toning, and subject matter.
+  </Accordion>
+  <Accordion title="Which mode should I use if I don't know what's wrong with the photo?">
+    Use `all-in-one`. The model automatically detects the damage type and applies the appropriate corrections.
+  </Accordion>
+  <Accordion title="Can I apply multiple modes to the same photo?">
+    Not in one job. Submit separate jobs with different modes if you want to compare results. Each job costs one credit.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [Receive results with signed webhooks](/api-reference/webhooks)
+- [API credits and billing](/api-reference/credits-billing)
+- [Pinin API overview](/api-reference/overview)
+- [Pinin pricing plans](/pricing/plans)

@@ -23,6 +23,9 @@ navigation:
       - page: What is Pinin
         path: docs/pages/getting-started/what-is-pinin.mdx
         slug: what-is-pinin
+      - page: About & Our Story
+        path: docs/pages/getting-started/about.mdx
+        slug: about
       - page: How It Works
         path: docs/pages/getting-started/how-it-works.mdx
         slug: how-it-works
@@ -102,7 +105,7 @@ navigation:
           - page: POST /restorations
             path: docs/pages/api/endpoints/create-restoration.mdx
             slug: create-restoration
-      - page: Modes
+      - page: Restoration Modes
         path: docs/pages/api/modes.mdx
         slug: modes
       - page: Webhooks
@@ -117,6 +120,9 @@ navigation:
       - page: Request Logs
         path: docs/pages/api/request-logs.mdx
         slug: request-logs
+      - page: Error Handling
+        path: docs/pages/api/errors.mdx
+        slug: errors
       - page: Code Examples
         path: docs/pages/api/code-examples.mdx
         slug: code-examples
@@ -140,6 +146,10 @@ navigation:
     icon: fa-solid fa-shield-halved
     path: docs/pages/privacy-security.mdx
     slug: privacy-security
+  - page: FAQ
+    icon: fa-solid fa-circle-question
+    path: docs/pages/faq.mdx
+    slug: faq
   - changelog: docs/changelog
     title: Changelog
     slug: changelog

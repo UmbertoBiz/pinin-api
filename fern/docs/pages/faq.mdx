@@ -1,0 +1,104 @@
+---
+title: Pinin FAQ — AI Photo Restoration Questions Answered
+sidebar-title: FAQ
+subtitle: The top 20 questions about Pinin, pricing, privacy, restoration, and the API
+description: "Answers to the top 20 questions about Pinin AI photo restoration: how it works, pricing, privacy, colorization, torn and water-damaged photos, and the API."
+---
+
+## About Pinin
+
+<AccordionGroup>
+  <Accordion title="What is Pinin.ai?">
+    Pinin.ai is an AI photo restoration platform, founded in Italy in 2025, that repairs, colorizes, enhances, and upscales old and damaged photos in about 47 seconds. More than 12,000 photos have been restored, with a 4.9/5 rating.
+  </Accordion>
+  <Accordion title="Who is Pinin named after?">
+    Giuseppina "Pinin" Brambilla Barcilon (1925–2020), the Italian art restorer who led the 22-year restoration of Leonardo da Vinci's "The Last Supper" in Milan from 1977 to 1999.
+  </Accordion>
+  <Accordion title="How does AI photo restoration work?">
+    You upload a scan or photo, choose a mode such as All-in-one, and Pinin detects and repairs scratches, tears, stains, fading, and blur, then returns a high-resolution file up to 4K in about 47 seconds.
+  </Accordion>
+</AccordionGroup>
+
+## Pricing
+
+<AccordionGroup>
+  <Accordion title="How much does Pinin cost?">
+    The first photo is free. After that, each restoration costs one credit: \$1.50 for a single credit, \$4.99 for 5, \$16.99 for 20, or \$60 for 100. Subscriptions start at \$12/month billed annually (Giotto).
+  </Accordion>
+  <Accordion title="What are the Pinin subscription plans?">
+    Giotto is \$15/month or \$12/month billed annually; Botticelli is \$40/month or \$32/month; Da Vinci is \$90/month or \$72/month; Enterprise is \$299/month or \$249/month billed annually and includes the API.
+  </Accordion>
+  <Accordion title="Am I charged if a restoration fails?">
+    No. Credits are consumed only on a successful restoration and refunded automatically if processing fails.
+  </Accordion>
+</AccordionGroup>
+
+## Privacy and security
+
+<AccordionGroup>
+  <Accordion title="Is Pinin.ai GDPR compliant?">
+    Yes. Pinin is made in Italy and GDPR-compliant.
+  </Accordion>
+  <Accordion title="How does Pinin protect my photos?">
+    Photos are encrypted in transit and during processing, never sold or used to train AI, and deleted automatically within 30 days. Payments are processed by Stripe.
+  </Accordion>
+</AccordionGroup>
+
+## Files and formats
+
+<AccordionGroup>
+  <Accordion title="What file formats does Pinin support?">
+    JPEG, PNG, TIFF, BMP, WEBP, and RAW, up to 50 MB. Output can reach 4K (4000×4000 pixels).
+  </Accordion>
+  <Accordion title="What resolution should I scan old photos at?">
+    At least 600 DPI for prints, 1200 DPI for small prints, and 3,200–4,000 DPI for 35mm film. Save as TIFF or PNG and turn off the scanner's auto-correction.
+  </Accordion>
+</AccordionGroup>
+
+## Restoration and colorization
+
+<AccordionGroup>
+  <Accordion title="How accurate is AI photo colorization?">
+    It's a plausible reconstruction, not a record. Pinin infers color from era, film stock, toning, light, and subject matter — usually right about grass, sky, and clothing, and wrong with confidence when the true color was unusual. Keep the black-and-white original as the archival master.
+  </Accordion>
+  <Accordion title="Can a torn photo actually be repaired?">
+    Almost always. When both pieces survive, the join is near-seamless; a missing piece is reconstructed from its surroundings. Never tape the photo before scanning — lay the pieces on clean glass and scan at 600 DPI.
+  </Accordion>
+  <Accordion title="Can a photo that was underwater be restored?">
+    Usually, if the image layer is still there. Tide lines, blue-green color casts, haze, and surface staining come back. Emulsion that was torn away or eaten through by mold can't be recovered.
+  </Accordion>
+  <Accordion title="What is the first thing to do when photos get wet?">
+    Lay them flat to air-dry within 48 hours, or freeze them interleaved with wax paper and sealed in bags if you can't. Mold starts at 60% humidity and 21°C. Don't pull stuck prints apart, and never vacuum freeze-dry glass plates, tintypes, or ambrotypes.
+  </Accordion>
+  <Accordion title="Will Pinin change the faces in my photos?">
+    No. Pinin's face preservation keeps faces true to the original instead of inventing new features.
+  </Accordion>
+  <Accordion title="What is the difference between enhancement and restoration?">
+    Enhancement fixes global problems — noise, compression, color cast, contrast, and sharpness. Restoration repairs local damage such as tears, scratches, water stains, and missing corners.
+  </Accordion>
+</AccordionGroup>
+
+## Batch processing and API
+
+<AccordionGroup>
+  <Accordion title="How many photos can I process at once with Pinin?">
+    20 per run on Free, 30 on Giotto, 50 on Botticelli, and 150 on Da Vinci. Every render costs one credit — batch saves attention, not money. The Enterprise API accepts 500 photos per batch.
+  </Accordion>
+  <Accordion title="Which plan includes API access?">
+    Only the Enterprise plan, at \$299/month or \$249/month billed annually, with 1,500 credits per month. Create a key yourself in the developer console at https://pinin.ai/developers/.
+  </Accordion>
+  <Accordion title="What are the Pinin API rate limits?">
+    300 requests per minute per API key and 600 per account. Up to 24 restorations run in flight; extra jobs queue. Requests above the rate limit are refused, not queued.
+  </Accordion>
+  <Accordion title="Does the Pinin API support webhooks?">
+    Yes. Pinin sends a signed POST when each job settles, with an HMAC-SHA256 signature in the `X-Pinin-Signature` header, and makes up to 6 delivery attempts with exponential backoff (immediately, then 1 minute, 5 minutes, 30 minutes, 2 hours, and 8 hours).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [Pinin pricing plans](/pricing/plans)
+- [Pricing and billing FAQ](/pricing/faq)
+- [Privacy and security](/privacy-security)
+- [Pinin API reference](/api-reference/overview)
+- [The story behind Pinin](/getting-started/about)

@@ -1,21 +1,52 @@
 ---
-title: Face preservation
+title: Face Preservation — AI Photo Restoration Without Hallucinations
+sidebar-title: Face Preservation
 subtitle: Restored faces stay true to the people in the photo
-description: Pinin preserves facial structure, expressions, and unique features, and never invents faces or details.
+description: Pinin's AI preserves facial structure, expressions and unique features and never invents faces or details. Learn how face-faithful photo restoration works.
 ---
 
-The people in a photo matter more than anything else in it. Pinin is trained to recognize and preserve facial structure, expressions, and unique features, so the person you see after restoration is the person who was in the original photo.
+Pinin is trained to recognize and preserve facial structure, expressions, and unique features. The person you see after restoration is the person who was in the original photo.
 
-## No hallucinations
+## Does AI photo restoration change faces?
 
-Many AI tools fill in damaged areas by generating new content. Pinin doesn't. It will never invent a face or a detail that wasn't there.
+Many AI tools fill damaged areas by generating new content, which can produce a different-looking person. Pinin doesn't: it never invents a face or a detail that wasn't there.
 
-That means Pinin:
+| | Generative "face enhancement" | Pinin face preservation |
+| --- | --- | --- |
+| Facial structure | May be replaced with a generic face | Preserved |
+| Expression | May be smoothed or changed | Preserved |
+| Unique features | Can be lost | Preserved |
+| Invented detail | Common | Never |
 
-- Keeps the shape of each face, including asymmetries and distinguishing marks.
-- Keeps the original expression instead of smoothing it into a generic smile.
-- Never reinvents a face, even when it's heavily damaged.
+## What happens when a face is badly damaged?
 
-## When a face is badly damaged
+- **Narrow damage** across a face, such as a thin tear or scratch, usually closes cleanly.
+- **Wide damage or a missing piece** is reconstructed from the surrounding geometry — a reconstruction, not a recovery.
+- **Severe damage** is best handled by Pinin's expert human artists through [manual restoration](/features/restoration#ai-restoration-vs-manual-restoration).
 
-If a face is too damaged to recover faithfully with AI, use Pinin's manual restoration service. Expert human artists repair severely damaged photos by hand. See [Manual restoration](/features/restoration#manual-restoration).
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Does Pinin change people's faces?">
+    No. Pinin is trained to preserve facial structure, expressions, and unique features, and it never reinvents a face.
+  </Accordion>
+  <Accordion title="Does Pinin hallucinate details?">
+    No. Pinin will never invent a face or a detail that wasn't in the original photo.
+  </Accordion>
+  <Accordion title="Can Pinin restore a face that is torn or scratched?">
+    Yes. Narrow tears and scratches across a face usually close cleanly. Wide damage or missing pieces are reconstructed from the surrounding geometry. See [restoring torn photos](/restoration-guide/torn-prints).
+  </Accordion>
+  <Accordion title="What if a face is too damaged for AI?">
+    Use Pinin's manual restoration service, where expert human artists repair severely damaged photos by hand.
+  </Accordion>
+  <Accordion title="Can Pinin sharpen a blurry face?">
+    Yes. The Deblur & upscale mode sharpens soft faces while preserving facial structure. See [fixing blurry photos](/restoration-guide/blurry).
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [AI photo restoration](/features/restoration)
+- [Restoring torn photos](/restoration-guide/torn-prints)
+- [Restoring wedding photographs](/restoration-guide/wedding-photos)
+- [Restoring ancestry and family photos](/restoration-guide/ancestry-photos)

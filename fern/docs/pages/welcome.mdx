@@ -1,6 +1,7 @@
 ---
-title: Welcome to Pinin
+title: Pinin Documentation — AI Photo Restoration, Colorization and API
 subtitle: AI photo restoration, colorization, and enhancement — faithful to the original.
+description: "Pinin documentation: restore, colorize and upscale old photos with AI. Guides by damage type, pricing from $1.50 per photo, privacy and the REST API reference."
 slug: welcome
 hide-page-actions: true
 hide-nav-links: true
@@ -13,7 +14,39 @@ layout: overview
   <img src="../assets/welcome-dark.jpg" className="hidden dark:block" style={{pointerEvents:'none',cursor:'default',transform:'none',transition:'none',animation:'none'}} />
 </div>
 
-Pinin repairs scratches, tears, fading, and water damage, adds natural color to black-and-white photos, and upscales images up to 4K — in about 47 seconds, with no prompts or editing skills required. More than 12,000 photos restored, rated 4.9/5.
+## What is Pinin?
+
+Pinin is an AI photo restoration platform, founded in Italy in 2025, that repairs scratches, tears, fading, mould, and water damage, adds natural color to black-and-white photos, and upscales images up to 4K (4000×4000 pixels) — in about 47 seconds, with no prompts or editing skills required. Your first photo is free; after that, each restoration costs one credit (\$1.50, or less with packs and plans from \$12/month billed annually). Photos are encrypted, never used to train AI, and deleted automatically within 30 days. More than 12,000 photos restored, rated 4.9/5.
+
+## What can Pinin do?
+
+| Feature | What it does | Learn more |
+| --- | --- | --- |
+| Restoration | Repairs scratches, tears, stains, fading, and water damage | [AI photo restoration](/features/restoration) |
+| Colorization | Adds plausible, era-appropriate color to black-and-white and sepia photos | [AI photo colorization](/features/colorization) |
+| Enhancement | Removes noise and compression artefacts, corrects color, sharpens | [AI photo enhancement](/features/enhancement) |
+| Upscaling | Increases resolution up to 4K for printing | [Fixing pixelated photos](/restoration-guide/pixelated) |
+| Batch processing | Restores up to 150 photos per run, or 500 per API batch | [Batch photo restoration](/features/batch-processing) |
+| Face preservation | Keeps faces true to the original instead of inventing features | [Face preservation](/features/face-preservation) |
+| REST API | Restores photos programmatically with webhooks (Enterprise plan) | [Pinin API reference](/api-reference/overview) |
+
+## Who is Pinin for?
+
+### Families
+
+Restore the photos in a shoebox or album — grandparents' portraits, wedding prints, and childhood snapshots — without learning Photoshop. Start with [how Pinin works](/getting-started/how-it-works).
+
+### Photographers
+
+Deliver restored client prints with commercial rights, batch mode, and priority processing on the [Botticelli and Da Vinci plans](/pricing/plans).
+
+### Genealogists
+
+Recover faces and details in ancestry photos while keeping the monochrome original as the archival master. See [restoring ancestry and family photos](/restoration-guide/ancestry-photos).
+
+### Developers and enterprises
+
+Add photo restoration to your product with the [Pinin REST API](/api-reference/overview), available on the Enterprise plan at \$299/month or \$249/month billed annually. Agencies can also offer [white-label restoration](/enterprise/white-label).
 
 ## Get started
 
@@ -32,27 +65,40 @@ Pinin repairs scratches, tears, fading, and water damage, adds natural color to 
 ## Explore
 
 <CardGroup cols={2}>
-  <Card title="Features" icon="fa-solid fa-wand-magic-sparkles" href="/features/restoration">
-    Restoration, colorization, enhancement, batch processing, and face preservation.
-  </Card>
   <Card title="Restoration guide" icon="fa-solid fa-book-open" href="/restoration-guide/torn-prints">
-    How Pinin handles tears, water damage, mould, fading, blur, and more.
+    How to restore torn, water-damaged, mouldy, faded, and blurry photos.
   </Card>
   <Card title="Pricing" icon="fa-solid fa-tags" href="/pricing/plans">
-    Start free, then choose a plan or buy credit packs.
+    First photo free, then \$1.50 per credit or plans from \$12/month.
   </Card>
   <Card title="Enterprise & business" icon="fa-solid fa-building" href="/enterprise/business-use-cases">
     Bulk processing, white-label, custom models, and volume pricing.
   </Card>
-</CardGroup>
-
-## Build with the API
-
-<CardGroup cols={2}>
-  <Card title="API Reference" icon="fa-solid fa-code" href="/api-reference/overview">
-    Restore photos programmatically with the Pinin REST API. Requires the Enterprise plan.
-  </Card>
-  <Card title="Changelog" icon="fa-solid fa-clock-rotate-left" href="/changelog">
-    What changed in each release.
+  <Card title="Frequently asked questions" icon="fa-solid fa-circle-question" href="/faq">
+    The top 20 questions about Pinin, answered.
   </Card>
 </CardGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What is Pinin?">
+    Pinin is an Italian AI photo restoration platform that restores, colorizes, enhances, and upscales old and damaged photos in about 47 seconds.
+  </Accordion>
+  <Accordion title="Is Pinin free?">
+    Your first photo is free, with no credit card required. After that, each restoration costs one credit: \$1.50 single, \$4.99 for 5, \$16.99 for 20, or plans from \$12/month billed annually.
+  </Accordion>
+  <Accordion title="Is my photo safe with Pinin?">
+    Yes. Photos are encrypted in transit and during processing, never sold or used to train AI, and deleted automatically within 30 days. Pinin is GDPR-compliant.
+  </Accordion>
+  <Accordion title="Does Pinin have an API?">
+    Yes. The Pinin REST API is included in the Enterprise plan at \$299/month, or \$249/month billed annually.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Learn what Pinin is and where the name comes from](/getting-started/what-is-pinin)
+- [Read the story behind Pinin](/getting-started/about)
+- [Compare Pinin pricing plans](/pricing/plans)
+- [Explore the Pinin API reference](/api-reference/overview)

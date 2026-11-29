@@ -1,27 +1,54 @@
 ---
-title: Request logs
-subtitle: Trace and debug every API request
-description: Pinin API request logs record the status, latency, and request ID of every request.
+title: Pinin API Request Logs — Audit Every API Call
+sidebar-title: Request Logs
+subtitle: Status, latency, and request ID for every API request, kept for 90 days
+description: Every Pinin API request is logged with status, latency, mode, credit outcome and request ID. Logs are kept for 90 days and readable in the developer console.
 ---
 
-Pinin logs every API request so you can trace jobs and debug integrations.
+Every Pinin API request is logged automatically — no configuration required. Read the logs in the [developer console](https://pinin.ai/developers/).
 
-## What's logged
+## What information is in a request log entry?
 
-Each log entry includes:
+| Field | Description |
+| --- | --- |
+| Request ID | Unique identifier for the request, useful for support queries |
+| Status | `queued`, `processing`, `completed`, `failed`, or `rejected` |
+| Latency | Time from submission to settlement |
+| Timestamp | When the request was received |
+| Mode | Which [restoration mode](/api-reference/modes) was applied |
+| Credit outcome | Charged, refunded, or not charged |
 
-- **Status** — the result of the request.
-- **Latency** — how long the request took.
-- **Request ID** — a unique identifier for the request.
+## How long are request logs kept?
 
-Logs are retained for **90 days**.
+90 days. Webhook delivery history is also in the log — see [Pinin API webhooks](/api-reference/webhooks).
 
-## Use request logs to
+## What can I use request logs for?
 
-- Find out why a request failed or was refused.
-- Monitor latency across your integration.
-- Reference a specific request ID when contacting support.
+- Finding out why a request failed or was rejected. See [API error handling](/api-reference/errors).
+- Checking which jobs were charged or refunded. See [API credits and billing](/api-reference/credits-billing).
+- Quoting a request ID when contacting support.
 
-<Tip>
-Include the request ID when you contact Pinin support about a specific request.
-</Tip>
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long are Pinin API request logs kept?">
+    90 days. Every request is logged with its status, latency, and request ID.
+  </Accordion>
+  <Accordion title="Where do I find my Pinin API request logs?">
+    In the developer console at https://pinin.ai/developers/. The logs include webhook delivery history.
+  </Accordion>
+  <Accordion title="What information is in a Pinin API log entry?">
+    The request ID, status (queued, processing, completed, failed, or rejected), latency, timestamp, mode applied, and credit outcome.
+  </Accordion>
+  <Accordion title="Do I need to configure request logging?">
+    No. Every API request is logged automatically.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [API error handling](/api-reference/errors)
+- [Webhook delivery and retries](/api-reference/webhooks)
+- [API credits and billing](/api-reference/credits-billing)
+- [Pinin API overview](/api-reference/overview)
+- [Pinin pricing plans](/pricing/plans)

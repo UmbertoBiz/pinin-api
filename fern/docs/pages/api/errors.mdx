@@ -1,0 +1,48 @@
+---
+title: Pinin API Error Handling — Failures, Refunds and Retries
+sidebar-title: Error Handling
+subtitle: What happens on processing failure, above the rate limit, and above the batch cap
+description: "How the Pinin photo restoration API handles errors: failed jobs are refunded, requests above the rate limit are refused, and jobs above the in-flight cap queue."
+---
+
+The Pinin API handles three situations differently: a job that fails during processing, a request above the rate limit, and work above the in-flight cap.
+
+| Situation | What happens | Credit charged? | What to do |
+| --- | --- | --- | --- |
+| Processing failure | The job settles as `failed` | No — refunded automatically | Check the job and resubmit if needed |
+| Above the rate limit | The request is refused, not queued | No | Retry later with exponential backoff |
+| Above 24 in flight | The job queues server-side | Yes, when it settles successfully | Nothing — it runs when capacity frees up |
+| Rejected before queue entry | The request is `rejected` | No | Fix the request and resubmit |
+
+## How should I handle Pinin API errors?
+
+- **Check the response status** on every request and treat non-`2xx` responses as errors.
+- **Retry refused requests with exponential backoff.** Don't retry immediately in a tight loop.
+- **Resubmit safely.** Submits are idempotent, so sending the same request again returns the existing job instead of a duplicate.
+- **Use webhooks** to learn when a job fails, rather than polling.
+- **Log the request ID.** Every request is logged with status, latency, and request ID for 90 days. Include it when contacting support.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Am I charged if a restoration fails?">
+    No. Credits are refunded automatically on processing failure.
+  </Accordion>
+  <Accordion title="What happens if I exceed the rate limit?">
+    The request is refused, not queued. Retry later with backoff. Refused requests cost nothing.
+  </Accordion>
+  <Accordion title="What happens if I send more jobs than can run at once?">
+    Jobs above 24 in flight queue server-side and run as capacity frees up. They don't fail.
+  </Accordion>
+  <Accordion title="How do I debug a failed request?">
+    Look it up in the request logs by request ID. Logs record the status, latency, mode, and credit outcome for every request and are kept for 90 days.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [API rate limits and batch capacity](/api-reference/rate-limits)
+- [API credits and billing](/api-reference/credits-billing)
+- [API request logs](/api-reference/request-logs)
+- [Pinin API webhooks](/api-reference/webhooks)
+- [Pinin pricing plans](/pricing/plans)

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://schema.buildwithfern.dev/docs-yml.json
+
+instances:
+  - url: pininai.docs.buildwithfern.com
+title: Pinin ️ | Documentation
+layout:
+  searchbar-placement: header
+  page-width: full
+  tabs-placement: header
+navigation:
+  - page: Welcome
+    path: docs/pages/welcome.mdx
+  - section: Guides
+    contents:
+      - page: Coming soon
+        path: docs/pages/guides-in-progress/coming-soon.mdx
+  - changelog: docs/changelog
+    title: Changelog
+    slug: changelog
+colors:
+  accent-primary:
+    light: "#00A859"
+    dark: "#00CC4B"
+  background:
+    light: "#FAFAFA"
+    dark: "#050504"
+  border:
+    light: "#CECFCE"
+    dark: "#2C2C2B"
+theme:
+  page-actions: toolbar
+  footer-nav: minimal
+logo:
+  dark: docs/assets/logo-dark.png
+  light: docs/assets/logo-light.png
+  height: 20
+favicon: docs/assets/favicon.png
+css:
+  - styles.css
+  - docs/assets/onboarding-theme.css
+typography:
+  headingsFont:
+    name: DM Sans
+  bodyFont:
+    name: DM Sans
+ai-search: {}

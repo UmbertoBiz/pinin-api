@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "46eaad75ff26647d4dfdf04756b8fe9586ecadb5311bc8d83a5d46d1a174da45",
+  "docsUrl": "https://pininai.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}

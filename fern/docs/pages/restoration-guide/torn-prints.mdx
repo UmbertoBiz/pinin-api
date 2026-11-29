@@ -1,24 +1,96 @@
 ---
-title: Torn & ripped prints
-subtitle: Rebuild missing areas across tears and rips
-description: How Pinin restores torn and ripped photo prints by inpainting across gaps.
+title: How to Repair a Torn Photo — AI Torn Photo Restoration
+sidebar-title: Torn & Ripped Prints
+subtitle: What happens when a print tears, how to scan the pieces, and what AI can rebuild
+description: Repair torn and ripped photos with AI. Why you should never tape a torn print, how to scan the pieces, what can be rebuilt across a tear, and what it costs.
 ---
 
-Tears, rips, and missing corners are some of the most common kinds of damage in old prints. Pinin repairs them with inpainting: it rebuilds the image across the gap so the tear disappears.
+Pinin repairs torn and ripped photos by joining the pieces or rebuilding the gap across the tear. How seamless the result is depends on whether every piece survived.
 
-## How Pinin repairs tears
+## What happens when a photo tears?
 
-- Detects the edges of each tear and the gap between them.
-- Fills the gap by continuing the surrounding image across it.
-- Preserves faces and fine detail around the damaged area.
+A photographic print tears through the paper and the gelatin at the same time, and the emulsion at the torn edge lifts away. The scan shows two lines:
 
-**Recommended mode:** All-in-one
+- **A bright edge** — lifted emulsion catching the scanner light.
+- **A dark edge** — where you're seeing into the paper.
 
-## Tips
+The strip of image across the join is gone.
 
-- Lay the pieces together flat on the scanner glass and scan them as one image.
-- Scan at 600 DPI or higher so Pinin has as much detail as possible on both sides of the tear.
+## Can a torn photo be repaired?
 
-<Note>
-If a tear runs through a face or a large part of the photo is missing, consider [manual restoration](/features/restoration#manual-restoration) by Pinin's expert artists.
-</Note>
+| Case | What happens | Result |
+| --- | --- | --- |
+| Both pieces survive | The repair is a join | Nearly seamless |
+| A piece is lost | The gap is reconstructed from its surroundings | A reconstruction, not a recovery |
+
+### What kinds of tear damage can Pinin fix?
+
+| Damage | What it means for the repair |
+| --- | --- |
+| Tear through a face | A narrow tear closes cleanly; a wide tear or missing piece is reconstructed from geometry. Look at the result at 100% before printing |
+| Print in two pieces | The join is a real gap — the two edges no longer meet along the whole length |
+| Fold starting to split | A crushed line that's already separating |
+| Missing corner or edge | The easiest case — the background is extended |
+| Tape and residue | Stains the paper and adds a hard edge; it has to be removed before the tear can be read |
+| Emulsion flaking along the torn edge | Will crumble further if handled |
+
+## Should I tape a torn photo before scanning?
+
+<Warning>
+Never tape a torn photo before scanning. Adhesive yellows, the tape edge reads as a hard line, and the tear keeps working under it.
+</Warning>
+
+## What is the best way to scan a torn photo?
+
+1. Clean the glass, not the print. Handle the pieces by the edges only.
+2. Lay the pieces face down, torn edges as close together as possible without overlapping.
+3. Scan at 600 DPI and save as TIFF or PNG.
+4. Upload the scan to [Pinin](https://pinin.ai) and use the **All-in-one** mode.
+
+## How much does torn photo restoration cost?
+
+| Option | Price |
+| --- | --- |
+| First photo | Free, no card required |
+| Single credit | \$1.50 |
+| 5 credits | \$4.99 |
+| 20 credits | \$16.99 |
+| Giotto subscription | From \$12/month billed annually (40 credits a month) |
+
+One credit restores one photo. See [Pinin pricing plans](/pricing/plans).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can a torn photo actually be repaired?">
+    Almost always. When both pieces survive, the join is near-seamless. A missing piece is reconstructed from its surroundings and is convincing at normal size. Large losses where the whole subject is gone are the exception.
+  </Accordion>
+  <Accordion title="Should I tape it together before scanning?">
+    No. Tape adds adhesive that yellows and a plastic edge that reads as a hard line, and it pulls on the tear. Lay the pieces on the glass, aligned but not overlapping.
+  </Accordion>
+  <Accordion title="The tear goes through a face — is that recoverable?">
+    It depends on the width. A narrow tear closes cleanly. A wide tear or a missing piece over an eye or mouth is reconstructed from geometry. Look at the result at 100% before ordering a print.
+  </Accordion>
+  <Accordion title="Will there be a visible seam where the tear was?">
+    Not at print size or in an album. Under strong magnification, a wide join can look slightly smoother than the surrounding area.
+  </Accordion>
+  <Accordion title="What if part of the photo is completely missing?">
+    Missing corners and edges are the easiest case — the background is extended. A missing central piece is rebuilt from context. Scan every fragment you have.
+  </Accordion>
+  <Accordion title="How much does torn photo restoration cost?">
+    The first photo is free, with no card required. After that it's \$1.50 per credit, \$4.99 for 5, \$16.99 for 20, or from \$12/month on a subscription.
+  </Accordion>
+  <Accordion title="What is the best way to scan a torn photo?">
+    Clean the glass, not the print. Lay the pieces face down with the torn edges close together but not overlapping, scan at 600 DPI, and save as TIFF or PNG.
+  </Accordion>
+  <Accordion title="Can Pinin restore a photo that is ripped in half?">
+    Yes. Upload both halves together in one scan. The join is built from both edges, and the result is near-seamless when both pieces are present.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [Face preservation in AI restoration](/features/face-preservation)
+- [Restoring water-damaged photos](/restoration-guide/water-damage)
+- [Restoring wedding photographs](/restoration-guide/wedding-photos)
+- [Scanning tips and supported formats](/getting-started/supported-formats)

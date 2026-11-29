@@ -1,37 +1,100 @@
 ---
-title: Webhooks
-subtitle: Get notified when a restoration job settles
-description: Receive signed webhook notifications from the Pinin API when restoration jobs settle.
+title: Pinin API Webhooks — Receive Job Results Without Polling
+sidebar-title: Webhooks
+subtitle: Get a signed POST the moment each restoration job settles
+description: Register a webhook endpoint to receive a signed POST when a Pinin restoration job settles. HMAC-SHA256 signatures, 6 retry attempts, 90-day delivery log.
 ---
 
-Instead of polling for job status, configure a webhook and Pinin sends a signed `POST` request to your endpoint when each job settles.
+Register a webhook endpoint and Pinin POSTs a signed event to it the moment a job settles — no polling required. If your endpoint doesn't respond with a `2xx`, Pinin retries up to 6 attempts with exponential backoff.
 
-## How delivery works
+## How do I set up a webhook?
+
+Register your endpoint URL in the [developer console](https://pinin.ai/developers/). Pinin then sends a signed `POST` to it when each [restoration job](/api-reference/endpoints/create-restoration) settles.
 
 | Behavior | Details |
 | --- | --- |
-| Trigger | Job settlement |
-| Method | `POST` |
-| Signature | Every delivery is signed so you can verify it came from Pinin |
-| Retries | Up to 6 retry attempts with exponential backoff |
-| Delivery log | Readable via the API |
+| Trigger | A restoration job settles |
+| Method | `POST` to your HTTPS endpoint |
+| Signature | HMAC-SHA256 hex digest of the raw request body, in the `X-Pinin-Signature` header |
+| Retries | 6 attempts with exponential backoff |
+| Delivery log | Status, latency, and attempt number for every delivery, kept 90 days |
 
-## Handle a webhook
+## What is the webhook retry schedule?
 
-<Steps>
-  <Step title="Expose an HTTPS endpoint">
-    Create an endpoint on your server that accepts `POST` requests.
-  </Step>
-  <Step title="Verify the signature">
-    Verify the signature on every request before trusting its contents. Pinin's developer docs include a [webhook signature verification example in Node.js](https://pinin.ai/developers/docs/).
-  </Step>
-  <Step title="Respond quickly">
-    Return a `2xx` response as soon as you've received the event, and do any heavy processing asynchronously. Failed deliveries are retried with exponential backoff.
-  </Step>
-</Steps>
+| Attempt | Delay after previous |
+| --- | --- |
+| 1 | Immediate |
+| 2 | 1 minute |
+| 3 | 5 minutes |
+| 4 | 30 minutes |
+| 5 | 2 hours |
+| 6 | 8 hours |
 
-## Best practices
+After 6 failed attempts, the event is marked as undelivered in the delivery log.
 
-- **Make your handler idempotent.** Because failed deliveries are retried, your endpoint may receive the same event more than once.
-- **Check the delivery log** when debugging. The log is readable through the API.
-- **Pair webhooks with [request logs](/api-reference/request-logs)** to trace a job from submission to settlement.
+## How do I verify a Pinin webhook signature?
+
+Every webhook POST includes an `X-Pinin-Signature` header containing an HMAC-SHA256 hex digest of the raw request body, signed with your webhook secret. Always verify it before processing the event, and use the raw bytes — re-serialized JSON won't match.
+
+```javascript
+const crypto = require('crypto');
+
+function verifyWebhook(rawBody, signature, secret) {
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(rawBody)
+    .digest('hex');
+  return crypto.timingSafeEqual(
+    Buffer.from(expected),
+    Buffer.from(signature)
+  );
+}
+
+// In your Express handler:
+app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+  const sig = req.headers['x-pinin-signature'];
+  if (!verifyWebhook(req.body, sig, process.env.PININ_WEBHOOK_SECRET)) {
+    return res.status(401).send('Invalid signature');
+  }
+  const event = JSON.parse(req.body);
+  // handle event
+  res.sendStatus(200);
+});
+```
+
+For the full event payload schema, see the [complete API reference on pinin.ai](https://pinin.ai/developers/docs/).
+
+## Where can I see webhook delivery history?
+
+Every delivery is logged with its status, latency, and attempt number. Read the delivery log in the [developer console](https://pinin.ai/developers/), alongside your [request logs](/api-reference/request-logs). Entries are kept for 90 days.
+
+## Webhook best practices
+
+- **Respond quickly** with a `2xx` status and process the event asynchronously.
+- **Make your handler idempotent** — retries mean you may receive the same event more than once.
+- **Reject unsigned or invalid requests** with a `401`.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up a Pinin API webhook?">
+    Register your endpoint URL in the developer console at https://pinin.ai/developers/. Pinin will POST a signed event to it when each job settles.
+  </Accordion>
+  <Accordion title="How does Pinin sign webhook payloads?">
+    With an HMAC-SHA256 of the raw request body, sent in the `X-Pinin-Signature` header. Verify it with your webhook secret before processing the event.
+  </Accordion>
+  <Accordion title="What happens if my webhook endpoint is down?">
+    Pinin retries 6 times with exponential backoff: immediately, then after 1 minute, 5 minutes, 30 minutes, 2 hours, and 8 hours. After 6 failed attempts, the event is marked as undelivered in the delivery log.
+  </Accordion>
+  <Accordion title="Where can I see webhook delivery history?">
+    In the developer console at https://pinin.ai/developers/. Every delivery is logged with its status, latency, and attempt number, and kept for 90 days.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [API request logs](/api-reference/request-logs)
+- [API rate limits and batch capacity](/api-reference/rate-limits)
+- [Code examples in curl, Node.js and Python](/api-reference/code-examples)
+- [Pinin pricing plans](/pricing/plans)

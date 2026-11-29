@@ -1,21 +1,55 @@
 ---
-title: Faded vintage prints
-subtitle: Rebuild color balance and contrast
-description: How Pinin restores faded vintage prints by rebuilding color balance and contrast.
+title: How to Restore Faded Photos — Fix Faded Vintage Prints with AI
+sidebar-title: Faded Vintage Prints
+subtitle: Rebuild color balance and contrast in prints that have faded or shifted color
+description: Restore faded vintage photos with AI. Why old prints fade and shift toward yellow, red or cyan, how Pinin rebuilds color and contrast, and what it costs.
 ---
 
-Over time, prints fade and their colors shift — often toward yellow, red, or magenta — and the contrast flattens. Pinin rebuilds the color balance and contrast so the photo looks the way it did when it was printed.
+Over time, prints fade, their colors shift, and their contrast flattens. Pinin rebuilds the color balance and contrast so the photo looks the way it did when it was printed.
 
-## How Pinin restores faded prints
+## Why do old photos fade and change color?
 
-- Corrects color casts and rebuilds natural color balance.
-- Restores contrast and depth in washed-out areas.
-- Recovers detail in highlights and shadows.
+Dyes in color prints fade at different rates. When some dyes fade faster than others, the print drifts toward a cast — water damage, for example, removes magenta and yellow first and leaves a cyan cast. Film stocks also had their own palettes: Kodacolor prints from 1965–1980 run warm and saturated, Ektachrome skews cyan, and Agfacolor was cooler and less stable. See the [film era palette table](/features/colorization#film-era-palette-reference).
 
-**Recommended mode:** All-in-one
+## How does Pinin restore a faded photo?
+
+| Problem | What Pinin does |
+| --- | --- |
+| Color cast | Finds a neutral reference and scales the color channels |
+| Flat contrast | Stretches the histogram back to the full range |
+| Lost shadow and highlight detail | Recovers what survives — burned-out highlights can't be recovered |
+
+**Recommended mode:** All-in-one. If the photo is only dull and flat with no physical damage, [AI photo enhancement](/features/enhancement) is a good fit.
 
 ## Tips
 
-- Use the manual light, contrast, and color controls to fine-tune the result.
-- Try one of the 10+ filters based on real cameras to match the look of the original era.
-- If the photo was originally black and white, add color with [Colorization](/features/colorization).
+- Turn off auto-contrast and auto-color on your scanner so Pinin sees the real print.
+- Fine-tune with the manual light, contrast, and color controls, or a filter based on a real camera.
+- If the photo was originally black and white, add color with [AI colorization](/features/colorization).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can AI restore a faded photo?">
+    Yes. Pinin corrects the color cast, restores contrast, and recovers surviving detail in shadows and highlights.
+  </Accordion>
+  <Accordion title="Why have my old photos turned yellow, red or magenta?">
+    Print dyes fade at different rates, so the surviving dyes pull the print toward a color cast. Because the cast is systematic, it can be corrected.
+  </Accordion>
+  <Accordion title="Can burned-out highlights be recovered?">
+    No. Where a highlight has burned out to white paper, there's no detail left to recover.
+  </Accordion>
+  <Accordion title="Should I use enhancement or restoration for a faded photo?">
+    Use All-in-one restoration if the photo also has scratches, stains, or tears. Use enhancement if it's only dull, flat, or discolored.
+  </Accordion>
+  <Accordion title="How much does it cost to restore a faded photo?">
+    The first photo is free. After that, each photo costs 1 credit — \$1.50 single, \$4.99 for 5, \$16.99 for 20, or from \$12/month on a subscription.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [AI photo enhancement](/features/enhancement)
+- [AI photo colorization](/features/colorization)
+- [Restoring water-damaged photos](/restoration-guide/water-damage)
+- [Scanning tips](/getting-started/supported-formats#how-should-i-scan-old-photos)

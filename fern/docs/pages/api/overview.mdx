@@ -1,60 +1,28 @@
 ---
-title: API overview
+title: Pinin API — AI Photo Restoration for Developers
 sidebar-title: Overview
-subtitle: Restore photos programmatically with the Pinin REST API
-description: Overview of the Pinin REST API for photo restoration, colorization, and enhancement.
+subtitle: Restore, colorize, and upscale photos programmatically with the Pinin REST API
+description: The Pinin REST API lets you restore, colorize and upscale photos programmatically. Enterprise plan required. Webhooks, per-key limits, 90-day request logs.
 ---
 
-The Pinin API brings Pinin's restoration, colorization, and enhancement to your own products and workflows. Submit a photo, choose a mode, and receive the restored result through polling or a webhook.
+The Pinin API is the same restoration engine the web app uses, exposed as a JSON REST API. Submit an image by URL, multipart upload, or base64, choose a [restoration mode](/api-reference/modes), and receive the restored file — plus a [signed webhook](/api-reference/webhooks) if you'd rather not poll.
 
-<Warning>
-API access is available on the [Enterprise plan](/pricing/plans) only.
-</Warning>
+<Info>
+API access is included with the [Enterprise plan](/pricing/plans) only: \$299/month, or \$249/month billed annually. It includes 1,500 credits a month, a 500-photo batch cap, and 24 restorations in flight. Keys are self-serve — create one in the developer console as soon as the plan is active. No sales call required.
+</Info>
 
-## Base URL
+**Base URL:** `https://pinin.ai/api/v1`
 
-```
-https://pinin.ai/api/v1
-```
-
-All requests use HTTPS and are authenticated with a Bearer token. See [Authentication](/api-reference/authentication).
-
-## What you can do
-
-<CardGroup cols={2}>
-  <Card title="Submit restorations" icon="fa-solid fa-paper-plane" href="/api-reference/endpoints/create-restoration">
-    Send an image by URL, multipart upload, or base64 with `POST /restorations`.
-  </Card>
-  <Card title="Choose a mode" icon="fa-solid fa-sliders" href="/api-reference/modes">
-    Pick from all-in-one, dust-and-scratches, deblur-upscale, colorization, or upscale.
-  </Card>
-  <Card title="Receive webhooks" icon="fa-solid fa-bell" href="/api-reference/webhooks">
-    Get a signed POST when each job settles.
-  </Card>
-  <Card title="Control usage" icon="fa-solid fa-key" href="/api-reference/rate-limits">
-    Scoped API keys with individual rate limits and monthly credit caps.
-  </Card>
-</CardGroup>
-
-## Enterprise features
-
-| Feature | Details |
-| --- | --- |
-| Full REST API | Submit restoration jobs from any HTTPS-capable language |
-| Webhooks | Signed delivery on job settlement, with automatic retries |
-| Per-key controls | Scoped keys, individual rate limits, monthly credit cap per key |
-| Usage analytics | Track usage across your account and keys |
-| Request logs | Every request logged with status, latency, and request ID for 90 days |
-| Batch processing | 500 photos per batch, 24 restorations in flight |
-| Priority support | Direct access to Pinin's support team |
-
-## Quickstart
+## How do I get started with the Pinin API?
 
 <Steps>
-  <Step title="Create an API key">
-    Sign in to the [developer console](https://pinin.ai/developers/) and create an API key.
+  <Step title="Subscribe to the Enterprise plan">
+    Subscribe at [pinin.ai/pricing](https://pinin.ai/pricing/) — \$249/month billed annually, or \$299/month billed monthly.
   </Step>
-  <Step title="Submit a restoration">
+  <Step title="Create an API key">
+    Open the [developer console](https://pinin.ai/developers/) and create a key. Keys are active immediately. See [API authentication](/api-reference/authentication).
+  </Step>
+  <Step title="POST your first image">
     ```bash
     curl -X POST https://pinin.ai/api/v1/restorations \
       -H "Authorization: Bearer $PININ_API_KEY" \
@@ -65,12 +33,74 @@ All requests use HTTPS and are authenticated with a Bearer token. See [Authentic
       }'
     ```
   </Step>
-  <Step title="Get the result">
-    The response is a job object. Poll the job for its status, or configure a [webhook](/api-reference/webhooks) to be notified when it settles.
-  </Step>
 </Steps>
 
-## Resources
+## What does the Pinin API provide?
 
-- [Developer console](https://pinin.ai/developers/)
-- [Full API reference on pinin.ai](https://pinin.ai/developers/docs/)
+| Capability | Details |
+| --- | --- |
+| REST endpoints | Five restoration modes behind one predictable JSON API, cursor pagination, idempotent submits |
+| [Signed webhooks](/api-reference/webhooks) | Signed POST on job settlement, exponential retries, delivery log |
+| [Per-key control](/api-reference/authentication#per-key-controls) | Scoped keys, individual rate limits, monthly credit cap per key |
+| [Batch capacity](/api-reference/rate-limits) | 500 photos per batch, 24 restorations in flight, excess queues server-side |
+| [Shared credits](/api-reference/credits-billing) | API jobs draw on the same monthly balance as the web app — 1 credit per image, refunded on failure |
+| [Request logs](/api-reference/request-logs) | Every request logged with status, latency, and request ID, kept 90 days |
+
+## Pinin API specs at a glance
+
+| Spec | Value |
+| --- | --- |
+| Base URL | `https://pinin.ai/api/v1` |
+| Authentication | Bearer token in the `Authorization` header |
+| Main endpoint | [`POST /restorations`](/api-reference/endpoints/create-restoration) |
+| Image input | `image_url`, `image_base64`, or multipart field `image` |
+| Formats | JPEG, PNG, TIFF, BMP, WebP, GIF — up to 50 MB and 8,192 px per side |
+| Modes | `all-in-one`, `dust-and-scratches`, `deblur-upscale`, `colorization`, `upscale` |
+| Rate limits | 300 requests/min per key, 600 requests/min per account |
+| Cost | 1 credit per image per job, regardless of mode |
+| Languages | Any language that can make HTTPS requests |
+
+## What do teams build with the Pinin API?
+
+- **Photo and asset management software** that repairs archives on import.
+- **Marketplaces** that restore vintage listings automatically.
+- **Genealogy and museum platforms** processing large family collections.
+- **Print and framing shops** taking restoration orders online.
+- **Consumer apps** offering one-tap photo restoration.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What is the Pinin API?">
+    A REST API that exposes the same restoration engine as the Pinin web app. Submit an image by URL, multipart upload, or base64, choose a mode, and receive the restored file. Webhooks are available for asynchronous workflows.
+  </Accordion>
+  <Accordion title="Which plan includes API access?">
+    Only the Enterprise plan: \$299/month, or \$249/month billed annually. It includes 1,500 credits a month, a 500-photo batch cap, and 24 restorations in flight.
+  </Accordion>
+  <Accordion title="How do I get a Pinin API key?">
+    Subscribe to Enterprise, open the developer console at https://pinin.ai/developers/, and create a key. It's self-serve — no sales call needed — and keys are active immediately.
+  </Accordion>
+  <Accordion title="What programming languages does the Pinin API support?">
+    Any language that can make HTTPS requests. The docs include curl, Node.js, and Python examples, plus webhook signature verification in Node.js.
+  </Accordion>
+  <Accordion title="How are Pinin API calls charged?">
+    One credit per image per job, regardless of mode. Credits are charged on settlement and refunded automatically on processing failure. Requests rejected before entering the queue cost nothing.
+  </Accordion>
+  <Accordion title="Does the Pinin API support webhooks?">
+    Yes. Pinin sends a signed POST to your endpoint when a job settles, with an HMAC-SHA256 signature in the `X-Pinin-Signature` header, and makes up to 6 delivery attempts with exponential backoff.
+  </Accordion>
+  <Accordion title="What are the Pinin API rate limits?">
+    300 requests per minute per key and 600 per minute per account across all keys. Batches hold 500 photos with 24 in flight; extra jobs queue server-side and don't fail. Requests above the rate limit are refused, not queued.
+  </Accordion>
+  <Accordion title="Can I use the Pinin API for batch photo restoration?">
+    Yes. Up to 500 photos per batch, with 24 restorations processed in parallel. Extra jobs queue server-side rather than failing. Each image costs one credit, refunded on failure.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Authenticate requests with API keys and Bearer tokens](/api-reference/authentication)
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [Choose the right restoration mode](/api-reference/modes)
+- [Receive results with signed webhooks](/api-reference/webhooks)
+- [Compare Pinin pricing plans](/pricing/plans)

@@ -1,20 +1,56 @@
 ---
-title: Pixelated & low-resolution photos
-subtitle: Rebuild detail in small images
-description: How Pinin restores pixelated and low-resolution photos and upscales them up to 4K.
+title: How to Fix Pixelated and Low-Resolution Photos — AI Photo Upscaling
+sidebar-title: Pixelated & Low-Res Photos
+subtitle: Remove pixelation and compression artefacts and upscale small photos up to 4K
+description: Fix pixelated, blurry and low-resolution photos with AI. Remove JPEG artefacts and upscale small images up to 4K (4000 x 4000 px). Modes, limits and pricing.
 ---
 
-Old digital photos, thumbnails, and images saved from social media are often small, pixelated, or heavily compressed. Pinin rebuilds detail and upscales them to print-ready sizes — up to 4K (4000 × 4000 px).
+Old digital photos, thumbnails, and images saved from social media are often small, pixelated, or heavily compressed. Pinin removes compression artefacts and upscales them to print-ready sizes — up to 4K (4000 × 4000 px).
 
-## How Pinin restores low-resolution photos
+## Which mode fixes a pixelated photo?
 
-- Removes pixelation and compression artifacts.
-- Upscales the image up to 4K.
-- Preserves faces without inventing new features.
+| Your photo | Mode |
+| --- | --- |
+| Pixelated or compression-damaged | Deblur & upscale |
+| Clean but too small for print | Upscale only |
+| Small and also scratched, torn, or stained | All-in-one |
 
-**Recommended mode:** Deblur & upscale. Use **Upscale only** if the photo is clean and just needs more resolution.
+See [Choosing a restoration mode](/api-reference/modes) for every mode.
+
+## What are the limits of AI upscaling?
+
+- At JPEG quality 40 or lower, high-frequency detail has already been discarded — Pinin smooths the 8×8 blocks without erasing edges, but can't bring back discarded detail.
+- Pinin never invents faces or detail that wasn't there.
+- Input can be up to 50 MB; output goes up to 4K.
 
 ## Tips
 
-- Always upload the largest, original version of the file you have.
+- Upload the largest, original version of the file you have — not a screenshot or re-saved copy.
 - For prints, rescan at 600 DPI or higher instead of upscaling a small scan.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can AI fix a pixelated photo?">
+    Yes. Pinin's Deblur & upscale mode removes pixelation and JPEG compression artefacts and increases resolution up to 4K.
+  </Accordion>
+  <Accordion title="How large can Pinin upscale a photo?">
+    Up to 4K, or 4000 × 4000 px.
+  </Accordion>
+  <Accordion title="What is the difference between Upscale only and Deblur & upscale?">
+    Upscale only increases resolution without other changes, for clean photos that are too small. Deblur & upscale also sharpens and removes compression damage.
+  </Accordion>
+  <Accordion title="Can AI recover detail from a very compressed JPEG?">
+    Only partly. At JPEG quality 40, high-frequency detail is already gone. Pinin smooths the artefacts but never invents missing detail.
+  </Accordion>
+  <Accordion title="How much does AI photo upscaling cost?">
+    The first photo is free. After that, each upscale costs 1 credit — \$1.50 single, \$4.99 for 5, \$16.99 for 20, or from \$12/month on a subscription.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [AI photo enhancement](/features/enhancement)
+- [Fixing blurry and soft photos](/restoration-guide/blurry)
+- [Supported formats and limits](/getting-started/supported-formats)
+- [Choosing a restoration mode](/api-reference/modes)

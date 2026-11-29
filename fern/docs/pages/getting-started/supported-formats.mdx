@@ -1,32 +1,65 @@
 ---
-title: Supported formats & tips
-subtitle: File formats, size limits, and how to scan for the best results
-description: Image formats and size limits Pinin accepts, plus tips for scanning old photos.
+title: Supported File Formats, Size Limits and Photo Scanning Tips
+sidebar-title: Supported Formats & Tips
+subtitle: What Pinin accepts, how large it can go, and how to scan old photos for the best results
+description: Pinin supports JPEG, PNG, TIFF, BMP, WEBP and RAW up to 50 MB, with output up to 4K. Learn the best DPI and settings for scanning old photos and film.
 ---
 
-## Supported formats
+## What file formats does Pinin support?
 
-Pinin accepts the following image formats:
+Pinin accepts **JPEG, PNG, TIFF, BMP, WEBP, and RAW** files.
 
-- JPEG
-- PNG
-- TIFF
-- BMP
-- WEBP
-- RAW
-
-## Limits
+## What are Pinin's size limits?
 
 | Limit | Value |
 | --- | --- |
 | Maximum file size | 50 MB per image |
+| Maximum input dimension (colorization) | 8,192 px per side |
 | Maximum output resolution | 4K (4000 × 4000 px) |
-| Photos per batch | 500 |
+| Images per run (web app) | 20 (Free) to 150 (Da Vinci) |
+| Photos per batch (API) | 500 |
 
-## Scanning tips
+## How should I scan old photos?
 
-The quality of the scan sets the ceiling for the quality of the restoration. Follow these tips when digitizing prints:
+The quality of the scan sets the ceiling for the quality of the restoration.
 
-- **Scan at 600 DPI or higher.** Higher resolution captures more detail for Pinin to work with.
-- **Lay the photo flat on the glass.** Curled or tilted prints cause blur and uneven lighting.
-- **Save as PNG or TIFF.** Lossless formats preserve detail that JPEG compression discards.
+| Original | Recommended resolution |
+| --- | --- |
+| Standard prints, such as 6×4 | 600 DPI or higher |
+| Small prints | 1200 DPI |
+| 35 mm film | 3,200–4,000 DPI |
+
+- **Lay the photo flat on clean glass.** Curled or tilted prints cause blur and uneven lighting. Put a sheet of clean glass over a warped print.
+- **Turn off scanner auto-corrections** — auto-contrast, auto-sharpen, and dust removal — so Pinin sees the real print.
+- **Save as TIFF or PNG.** Lossless formats keep detail that JPEG compression discards.
+- **Don't tape torn prints.** Scan the pieces side by side. See [repairing torn photos](/restoration-guide/torn-prints).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What file formats does Pinin accept?">
+    JPEG, PNG, TIFF, BMP, WEBP, and RAW.
+  </Accordion>
+  <Accordion title="What is the maximum file size?">
+    50 MB per image.
+  </Accordion>
+  <Accordion title="What resolution can Pinin output?">
+    Up to 4K, or 4000 × 4000 px.
+  </Accordion>
+  <Accordion title="What DPI should I scan old photos at?">
+    Scan prints at 600 DPI or higher, small prints at 1200 DPI, and 35 mm film at 3,200–4,000 DPI.
+  </Accordion>
+  <Accordion title="Should I save scans as JPEG or TIFF?">
+    TIFF or PNG. They're lossless, so they keep detail that JPEG compression throws away.
+  </Accordion>
+  <Accordion title="Should I use my scanner's auto-correct settings?">
+    No. Turn off auto-contrast, auto-sharpen, and dust removal so Pinin works from the real print.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [How Pinin works](/getting-started/how-it-works)
+- [Restoring water-damaged photos](/restoration-guide/water-damage)
+- [Batch photo restoration](/features/batch-processing)
+- [AI photo restoration](/features/restoration)

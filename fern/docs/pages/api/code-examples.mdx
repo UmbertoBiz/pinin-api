@@ -1,18 +1,17 @@
 ---
-title: Code examples
-subtitle: Call the Pinin API from curl, Node.js, and Python
-description: Code examples for submitting restoration jobs to the Pinin API.
+title: Pinin API Code Examples — Restore Photos with curl, Node.js and Python
+sidebar-title: Code Examples
+subtitle: Copy-paste examples for submitting single and batch restoration jobs
+description: "Code examples for the Pinin photo restoration API in curl, Node.js and Python: submit a restoration, colorize a batch of photos and verify webhook signatures."
 ---
 
-The Pinin API works with any HTTPS-capable language. These examples submit a restoration job by image URL.
-
-Set your API key as an environment variable first:
+The Pinin API works with any HTTPS-capable language. These examples submit restoration jobs to [POST /restorations](/api-reference/endpoints/create-restoration).
 
 ```bash
 export PININ_API_KEY="YOUR_API_KEY"
 ```
 
-## Submit a restoration
+## How do I restore a photo with the API?
 
 <Tabs>
   <Tab title="cURL">
@@ -69,9 +68,22 @@ export PININ_API_KEY="YOUR_API_KEY"
   </Tab>
 </Tabs>
 
-## Colorize a batch of photos
+## How do I upload a local file?
 
-Loop over a list of image URLs and submit a job for each one. Up to 24 restorations are processed at a time; the rest are queued, not failed. Stay within the per-key limit of 300 requests per minute.
+Send the image as multipart form-data with the field name `image`:
+
+```bash
+curl -X POST https://pinin.ai/api/v1/restorations \
+  -H "Authorization: Bearer $PININ_API_KEY" \
+  -F "image=@family-photo.jpg" \
+  -F "mode=all-in-one"
+```
+
+Or send it inline as base64 in the `image_base64` field of a JSON body.
+
+## How do I colorize a batch of photos?
+
+Submit one job per image. Up to 24 restorations run at a time; the rest queue rather than fail. Stay within the per-key limit of 300 requests per minute.
 
 ```python
 import os
@@ -94,6 +106,46 @@ for url in image_urls:
     jobs.append(response.json())
 ```
 
-## More examples
+## How do I verify a webhook in Node.js?
 
-The [full API reference on pinin.ai](https://pinin.ai/developers/docs/) covers every request field, multipart and base64 uploads, and includes a webhook signature verification example in Node.js.
+Compute an HMAC-SHA256 of the raw request body and compare it with the `X-Pinin-Signature` header. See [Pinin API webhooks](/api-reference/webhooks).
+
+```javascript
+const crypto = require('crypto');
+
+function verifyWebhook(rawBody, signature, secret) {
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(rawBody)
+    .digest('hex');
+  return crypto.timingSafeEqual(
+    Buffer.from(expected),
+    Buffer.from(signature)
+  );
+}
+```
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Which languages can call the Pinin API?">
+    Any HTTPS-capable language. These docs include curl, Node.js, and Python examples.
+  </Accordion>
+  <Accordion title="Is there an example for webhook signature verification?">
+    Yes. The Node.js example above verifies the HMAC-SHA256 signature in the `X-Pinin-Signature` header.
+  </Accordion>
+  <Accordion title="How do I upload a local file instead of a URL?">
+    Send it as multipart form-data with the field name `image`, or as base64 in the `image_base64` field.
+  </Accordion>
+  <Accordion title="How fast can I submit a batch?">
+    Up to 300 requests per minute per key, with 24 restorations in flight. Extra jobs queue server-side.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [Pinin API restoration modes](/api-reference/modes)
+- [Pinin API webhooks](/api-reference/webhooks)
+- [API rate limits and batch capacity](/api-reference/rate-limits)
+- [Pinin pricing plans](/pricing/plans)

@@ -1,31 +1,55 @@
 ---
-title: Rate limits
-subtitle: Request and concurrency limits for the Pinin API
-description: Per-key, per-account, and batch rate limits for the Pinin API.
+title: Pinin API Rate Limits and Batch Capacity
+sidebar-title: Rate Limits
+subtitle: 300 requests per minute per key, 600 per account, 500 photos per batch, 24 in flight
+description: "Pinin API rate limits: 300 req/min per key, 600 req/min per account. Batch: 500 photos, 24 in flight. Requests above rate limits are refused, not queued."
 ---
 
-The Pinin API enforces rate limits per API key and per account.
+Rate limits apply at two levels: per API key and per account.
+
+## What are the Pinin API rate limits?
 
 | Limit | Value |
 | --- | --- |
-| Per API key | Up to 300 requests per minute |
-| Per account | Up to 600 requests per minute across all keys |
+| Per key (requests/minute) | Up to 300 |
+| Per account (requests/minute) | Up to 600 across all keys |
 | Batch size | 500 photos per batch |
-| Restorations in flight | 24 at a time |
+| Restorations in flight | 24 simultaneously |
+| Behavior above rate limit | Refused (not queued) |
+| Behavior above batch or in-flight cap | Queues server-side (doesn't fail) |
 
-## Requests over the limit
+## Refused vs queued: what's the difference?
 
-Requests above the rate limit are **refused, not queued**. Retry them later with backoff. Because refused requests are rejected before entering the queue, they don't cost credits.
+- **Above the rate limit:** the request is refused immediately and costs nothing. Retry with exponential backoff.
+- **Above the batch or in-flight cap:** the job queues server-side and will be processed. It doesn't fail.
 
-## Restorations in flight
+See [API error handling](/api-reference/errors).
 
-Up to 24 restorations are processed at the same time. Jobs beyond that are queued and processed as capacity frees up — they don't fail.
+## How do per-key rate limits work?
 
-## Per-key limits
+Each key can be configured with its own requests-per-minute ceiling, up to 300. This lets you isolate integrations: a high-volume pipeline gets a high limit, a low-priority integration gets a low one, and neither can starve the other. Configure limits in the [developer console](https://pinin.ai/developers/) — see [per-key controls](/api-reference/authentication#per-key-controls).
 
-You can set an individual rate limit and a monthly credit cap for each API key. Use per-key limits to:
+## FAQ
 
-- Keep one application from using your whole account limit.
-- Cap spend for a specific integration or environment.
+<AccordionGroup>
+  <Accordion title="What are the Pinin API rate limits?">
+    300 requests per minute per key and 600 per minute per account across all keys. Requests above these limits are refused immediately and cost nothing.
+  </Accordion>
+  <Accordion title="What happens when I exceed the Pinin API rate limit?">
+    The request is refused with an error. It isn't queued and costs nothing. Implement exponential backoff and retry.
+  </Accordion>
+  <Accordion title="What is the Pinin API batch size limit?">
+    500 photos per batch, with 24 restorations processed in parallel. Submissions beyond 24 in flight queue server-side — they don't fail.
+  </Accordion>
+  <Accordion title="Can I increase my Pinin API rate limit?">
+    Each key supports up to 300 requests per minute, and the account ceiling is 600 across all keys. Contact enterprise support for custom limits.
+  </Accordion>
+</AccordionGroup>
 
-See [Authentication](/api-reference/authentication#scoped-keys-and-per-key-limits).
+## Next steps
+
+- [API authentication and per-key controls](/api-reference/authentication)
+- [API credits and billing](/api-reference/credits-billing)
+- [API error handling](/api-reference/errors)
+- [Batch photo restoration](/features/batch-processing)
+- [Pinin pricing plans](/pricing/plans)

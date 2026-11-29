@@ -1,20 +1,55 @@
 ---
-title: Blurry & soft photos
-subtitle: Fix camera shake and slow shutter speeds
-description: How Pinin sharpens blurry and soft photos caused by camera shake or slow shutter speeds.
+title: How to Fix a Blurry Photo — AI Deblur and Sharpening
+sidebar-title: Blurry & Soft Photos
+subtitle: Sharpen photos softened by camera shake, slow shutter speeds, or missed focus
+description: Fix blurry photos with AI. Pinin's Deblur and upscale mode reduces camera shake and soft focus, sharpens faces without inventing detail, and upscales up to 4K.
 ---
 
-Blur from camera shake, slow shutter speeds, or missed focus can make a photo look soft. Pinin sharpens these photos and recovers detail, especially in faces.
+Blur from camera shake, slow shutter speeds, or missed focus makes a photo look soft. Pinin's **Deblur & upscale** mode sharpens these photos and recovers detail, especially in faces, while preserving facial structure.
 
-## How Pinin fixes blur
+## What causes a blurry photo — and can AI fix it?
 
-- Reduces motion blur from camera shake.
-- Sharpens soft focus.
-- Recovers detail while preserving facial structure.
+| Cause | Fixable with Deblur & upscale? |
+| --- | --- |
+| Camera shake | Yes — motion blur is reduced |
+| Slow shutter speed | Yes — motion blur is reduced |
+| Slightly missed focus | Yes — soft focus is sharpened |
+| Compression damage | Yes — artefacts are smoothed |
+| Detail never captured | No — Pinin never invents detail |
 
-**Recommended mode:** Deblur & upscale
+## How does AI sharpening work?
+
+Pinin removes noise *before* it sharpens, because sharpening amplifies noise. It then raises edge contrast locally and writes the result at a higher resolution. See [the six-step enhancement order](/features/enhancement#what-does-ai-photo-enhancement-do).
 
 ## Tips
 
 - Lay prints completely flat when scanning — a tilted print adds blur of its own.
-- Scan at 600 DPI or higher and save as PNG or TIFF.
+- Scan at 600 DPI or higher and save as TIFF or PNG.
+- Upload the original, unedited file when you can.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can AI fix a blurry photo?">
+    Yes, for blur from camera shake, slow shutter speeds, or slightly missed focus. Use the Deblur & upscale mode. Detail that was never captured can't be recovered.
+  </Accordion>
+  <Accordion title="Can AI fix an out-of-focus photo?">
+    Pinin sharpens soft focus and recovers surviving detail, but it never invents detail that wasn't in the original.
+  </Accordion>
+  <Accordion title="Will deblurring change faces?">
+    No. Pinin preserves facial structure, expressions, and unique features while sharpening.
+  </Accordion>
+  <Accordion title="Which mode should I use for a blurry photo?">
+    Deblur & upscale. If the photo also has physical damage, use All-in-one.
+  </Accordion>
+  <Accordion title="How much does it cost to fix a blurry photo?">
+    The first photo is free. After that, each photo costs 1 credit — \$1.50 single, \$4.99 for 5, \$16.99 for 20, or from \$12/month on a subscription.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+- [AI photo enhancement](/features/enhancement)
+- [Fixing pixelated and low-resolution photos](/restoration-guide/pixelated)
+- [Face preservation](/features/face-preservation)
+- [Choosing a restoration mode](/api-reference/modes)

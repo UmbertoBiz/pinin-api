@@ -1,40 +1,114 @@
 ---
-title: Authentication
-subtitle: Authenticate API requests with a Bearer token
-description: How to authenticate requests to the Pinin API with API keys and Bearer tokens.
+title: Pinin API Authentication — API Keys and Bearer Tokens
+sidebar-title: Authentication
+subtitle: Authenticate every request with a Bearer token in the Authorization header
+description: Authenticate Pinin API requests with a Bearer token. Create scoped keys in the developer console. Per-key rate limits and monthly credit caps available.
 ---
 
-The Pinin API authenticates requests with API keys. Send your key as a Bearer token in the `Authorization` header of every request.
+Every Pinin API request must include a valid API key as a Bearer token in the `Authorization` header. Keys are created and managed in the [developer console](https://pinin.ai/developers/). API access requires the [Enterprise plan](/pricing/plans) — \$299/month, or \$249/month billed annually.
 
-```http
-Authorization: Bearer YOUR_API_KEY
+```
+Authorization: Bearer $PININ_API_KEY
 ```
 
-## Get an API key
+## How do I create a Pinin API key?
 
-API keys are created in the [developer console](https://pinin.ai/developers/). API access requires the [Enterprise plan](/pricing/plans).
+1. Subscribe to the Enterprise plan.
+2. Open the developer console at [pinin.ai/developers](https://pinin.ai/developers/).
+3. Create a key. It's self-serve and active immediately.
 
-## Example request
+Store the key in an environment variable:
 
 ```bash
+export PININ_API_KEY="YOUR_API_KEY"
+```
+
+## How do I send an authenticated request?
+
+<CodeGroup>
+```bash cURL
 curl -X POST https://pinin.ai/api/v1/restorations \
   -H "Authorization: Bearer $PININ_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"image_url": "https://example.com/family-photo.jpg", "mode": "all-in-one"}'
+  -d '{
+    "image_url": "https://example.com/photo.jpg",
+    "mode": "all-in-one"
+  }'
 ```
 
-## Scoped keys and per-key limits
+```javascript Node.js
+const response = await fetch('https://pinin.ai/api/v1/restorations', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${process.env.PININ_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    image_url: 'https://example.com/photo.jpg',
+    mode: 'all-in-one'
+  })
+});
+const job = await response.json();
+```
 
-You can create multiple API keys and control each one independently:
+```python Python
+import os, requests
 
-- **Scopes** — limit what each key can do.
-- **Rate limits** — set an individual rate limit per key, up to 300 requests per minute.
-- **Credit caps** — set a monthly credit cap per key to control spend.
+response = requests.post(
+    'https://pinin.ai/api/v1/restorations',
+    headers={
+        'Authorization': f'Bearer {os.environ["PININ_API_KEY"]}',
+        'Content-Type': 'application/json'
+    },
+    json={
+        'image_url': 'https://example.com/photo.jpg',
+        'mode': 'all-in-one'
+    }
+)
+job = response.json()
+```
+</CodeGroup>
 
-Use a separate key for each application or environment so you can track and limit usage independently. See [Rate limits](/api-reference/rate-limits).
+## Per-key controls
 
-## Keep your keys secure
+Each key can have its own limits, so one compromised key can't drain the account.
+
+| Control | What it does |
+| --- | --- |
+| Requests-per-minute limit | Up to 300 per key; the account ceiling is 600 across all keys |
+| Monthly credit cap | Limits how many credits a single key can spend |
+| Scope | One key per integration and one per environment |
+
+See [API rate limits](/api-reference/rate-limits) and [API credits and billing](/api-reference/credits-billing).
+
+## How do I keep my API key secure?
 
 - Store keys in environment variables or a secrets manager, never in source code.
-- Only call the API from your server. Don't expose keys in browsers or mobile apps.
-- Rotate a key immediately if you think it has been exposed.
+- Call the API from your server — never expose keys in browsers or mobile apps.
+- Set a monthly credit cap on every key to limit exposure.
+- Revoke a key immediately in the developer console if it's exposed, then create a new one.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I authenticate Pinin API requests?">
+    Include your API key as a Bearer token in the `Authorization` header: `Authorization: Bearer YOUR_API_KEY`. Keys are created in the developer console at https://pinin.ai/developers/.
+  </Accordion>
+  <Accordion title="Where do I create a Pinin API key?">
+    In the developer console at https://pinin.ai/developers/. It requires an active Enterprise plan. Keys are self-serve — no sales call needed.
+  </Accordion>
+  <Accordion title="Can I set rate limits per API key?">
+    Yes. Each key can have its own requests-per-minute limit, up to 300, and a monthly credit cap. This isolates integrations and stops one key from draining the account.
+  </Accordion>
+  <Accordion title="What happens if my API key is compromised?">
+    Revoke it immediately in the developer console and create a new one. Set a monthly credit cap on each key to limit exposure.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Pinin API overview and quick start](/api-reference/overview)
+- [Submit a job with POST /restorations](/api-reference/endpoints/create-restoration)
+- [API rate limits and batch capacity](/api-reference/rate-limits)
+- [API credits and billing](/api-reference/credits-billing)
+- [Pinin pricing plans](/pricing/plans)

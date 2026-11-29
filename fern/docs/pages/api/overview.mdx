@@ -1,0 +1,76 @@
+---
+title: API overview
+sidebar-title: Overview
+subtitle: Restore photos programmatically with the Pinin REST API
+description: Overview of the Pinin REST API for photo restoration, colorization, and enhancement.
+---
+
+The Pinin API brings Pinin's restoration, colorization, and enhancement to your own products and workflows. Submit a photo, choose a mode, and receive the restored result through polling or a webhook.
+
+<Warning>
+API access is available on the [Enterprise plan](/pricing/plans) only.
+</Warning>
+
+## Base URL
+
+```
+https://pinin.ai/api/v1
+```
+
+All requests use HTTPS and are authenticated with a Bearer token. See [Authentication](/api-reference/authentication).
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="Submit restorations" icon="fa-solid fa-paper-plane" href="/api-reference/endpoints/create-restoration">
+    Send an image by URL, multipart upload, or base64 with `POST /restorations`.
+  </Card>
+  <Card title="Choose a mode" icon="fa-solid fa-sliders" href="/api-reference/modes">
+    Pick from all-in-one, dust-and-scratches, deblur-upscale, colorization, or upscale.
+  </Card>
+  <Card title="Receive webhooks" icon="fa-solid fa-bell" href="/api-reference/webhooks">
+    Get a signed POST when each job settles.
+  </Card>
+  <Card title="Control usage" icon="fa-solid fa-key" href="/api-reference/rate-limits">
+    Scoped API keys with individual rate limits and monthly credit caps.
+  </Card>
+</CardGroup>
+
+## Enterprise features
+
+| Feature | Details |
+| --- | --- |
+| Full REST API | Submit restoration jobs from any HTTPS-capable language |
+| Webhooks | Signed delivery on job settlement, with automatic retries |
+| Per-key controls | Scoped keys, individual rate limits, monthly credit cap per key |
+| Usage analytics | Track usage across your account and keys |
+| Request logs | Every request logged with status, latency, and request ID for 90 days |
+| Batch processing | 500 photos per batch, 24 restorations in flight |
+| Priority support | Direct access to Pinin's support team |
+
+## Quickstart
+
+<Steps>
+  <Step title="Create an API key">
+    Sign in to the [developer console](https://pinin.ai/developers/) and create an API key.
+  </Step>
+  <Step title="Submit a restoration">
+    ```bash
+    curl -X POST https://pinin.ai/api/v1/restorations \
+      -H "Authorization: Bearer $PININ_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "image_url": "https://example.com/family-photo.jpg",
+        "mode": "all-in-one"
+      }'
+    ```
+  </Step>
+  <Step title="Get the result">
+    The response is a job object. Poll the job for its status, or configure a [webhook](/api-reference/webhooks) to be notified when it settles.
+  </Step>
+</Steps>
+
+## Resources
+
+- [Developer console](https://pinin.ai/developers/)
+- [Full API reference on pinin.ai](https://pinin.ai/developers/docs/)

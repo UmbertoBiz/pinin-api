@@ -1,0 +1,40 @@
+---
+title: Authentication
+subtitle: Authenticate API requests with a Bearer token
+description: How to authenticate requests to the Pinin API with API keys and Bearer tokens.
+---
+
+The Pinin API authenticates requests with API keys. Send your key as a Bearer token in the `Authorization` header of every request.
+
+```http
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Get an API key
+
+API keys are created in the [developer console](https://pinin.ai/developers/). API access requires the [Enterprise plan](/pricing/plans).
+
+## Example request
+
+```bash
+curl -X POST https://pinin.ai/api/v1/restorations \
+  -H "Authorization: Bearer $PININ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"image_url": "https://example.com/family-photo.jpg", "mode": "all-in-one"}'
+```
+
+## Scoped keys and per-key limits
+
+You can create multiple API keys and control each one independently:
+
+- **Scopes** — limit what each key can do.
+- **Rate limits** — set an individual rate limit per key, up to 300 requests per minute.
+- **Credit caps** — set a monthly credit cap per key to control spend.
+
+Use a separate key for each application or environment so you can track and limit usage independently. See [Rate limits](/api-reference/rate-limits).
+
+## Keep your keys secure
+
+- Store keys in environment variables or a secrets manager, never in source code.
+- Only call the API from your server. Don't expose keys in browsers or mobile apps.
+- Rotate a key immediately if you think it has been exposed.

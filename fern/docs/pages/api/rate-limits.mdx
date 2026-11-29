@@ -1,0 +1,31 @@
+---
+title: Rate limits
+subtitle: Request and concurrency limits for the Pinin API
+description: Per-key, per-account, and batch rate limits for the Pinin API.
+---
+
+The Pinin API enforces rate limits per API key and per account.
+
+| Limit | Value |
+| --- | --- |
+| Per API key | Up to 300 requests per minute |
+| Per account | Up to 600 requests per minute across all keys |
+| Batch size | 500 photos per batch |
+| Restorations in flight | 24 at a time |
+
+## Requests over the limit
+
+Requests above the rate limit are **refused, not queued**. Retry them later with backoff. Because refused requests are rejected before entering the queue, they don't cost credits.
+
+## Restorations in flight
+
+Up to 24 restorations are processed at the same time. Jobs beyond that are queued and processed as capacity frees up — they don't fail.
+
+## Per-key limits
+
+You can set an individual rate limit and a monthly credit cap for each API key. Use per-key limits to:
+
+- Keep one application from using your whole account limit.
+- Cap spend for a specific integration or environment.
+
+See [Authentication](/api-reference/authentication#scoped-keys-and-per-key-limits).

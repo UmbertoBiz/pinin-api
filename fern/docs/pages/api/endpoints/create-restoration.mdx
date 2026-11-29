@@ -1,0 +1,101 @@
+---
+title: Create a restoration
+subtitle: POST /restorations
+description: Submit a photo restoration job to the Pinin API.
+---
+
+Submits a restoration job for a single image.
+
+```
+POST https://pinin.ai/api/v1/restorations
+```
+
+## Request
+
+### Headers
+
+| Header | Value |
+| --- | --- |
+| `Authorization` | `Bearer YOUR_API_KEY` |
+| `Content-Type` | `application/json` when sending `image_url` or base64 |
+
+### Image input
+
+Provide the image in one of three ways:
+
+- **Image URL** — a publicly reachable `image_url`.
+- **Multipart upload** — upload the file directly as `multipart/form-data`.
+- **Base64** — send the encoded image in the request body.
+
+Images can be JPEG, PNG, TIFF, BMP, WEBP, or RAW, up to 50 MB. See [Supported formats](/getting-started/supported-formats).
+
+### Body
+
+<ParamField path="image_url" type="string">
+  URL of the image to restore.
+</ParamField>
+
+<ParamField path="mode" type="string">
+  The restoration mode: `all-in-one`, `dust-and-scratches`, `deblur-upscale`, `colorization`, or `upscale`. See [Modes](/api-reference/modes).
+</ParamField>
+
+### Example
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://pinin.ai/api/v1/restorations \
+  -H "Authorization: Bearer $PININ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "image_url": "https://example.com/family-photo.jpg",
+    "mode": "all-in-one"
+  }'
+```
+
+```javascript Node.js
+const response = await fetch("https://pinin.ai/api/v1/restorations", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.PININ_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    image_url: "https://example.com/family-photo.jpg",
+    mode: "all-in-one",
+  }),
+});
+
+const job = await response.json();
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://pinin.ai/api/v1/restorations",
+    headers={"Authorization": f"Bearer {os.environ['PININ_API_KEY']}"},
+    json={
+        "image_url": "https://example.com/family-photo.jpg",
+        "mode": "all-in-one",
+    },
+)
+
+job = response.json()
+```
+</CodeGroup>
+
+## Response
+
+The API returns a job object for the submitted restoration. To get the result, either:
+
+- **Poll** the job for its status until it settles, or
+- **Use a webhook** to receive a signed POST when the job settles. See [Webhooks](/api-reference/webhooks).
+
+## Billing
+
+Each job costs 1 credit, regardless of mode. The credit is charged when the job settles and refunded automatically if processing fails. Requests rejected before entering the queue cost nothing. See [Credits & billing](/api-reference/credits-billing).
+
+<Info>
+For the complete job object schema and every request field, see the [full API reference on pinin.ai](https://pinin.ai/developers/docs/).
+</Info>

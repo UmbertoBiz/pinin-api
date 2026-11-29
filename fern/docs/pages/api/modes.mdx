@@ -1,0 +1,28 @@
+---
+title: Modes
+subtitle: Choose how the API restores each image
+description: Restoration modes supported by the Pinin API.
+---
+
+Set the `mode` field on each [restoration request](/api-reference/endpoints/create-restoration) to choose how Pinin processes the image. Every mode costs 1 credit per image.
+
+| Mode | What it does | Use it for |
+| --- | --- | --- |
+| `all-in-one` | Full automatic restoration: repairs damage, fading, and discoloration | Most photos; the best default |
+| `dust-and-scratches` | Removes dust, specks, and surface scratches | Photos in good condition with light surface damage |
+| `deblur-upscale` | Sharpens blur and increases resolution | Blurry, soft, or low-resolution photos |
+| `colorization` | Adds natural, historically plausible color | Black-and-white photos |
+| `upscale` | Increases resolution up to 4K without other changes | Clean photos that are too small |
+
+## Example
+
+```json
+{
+  "image_url": "https://example.com/family-photo.jpg",
+  "mode": "colorization"
+}
+```
+
+<Tip>
+Not sure which mode to use? Start with `all-in-one`. The [Restoration guide](/restoration-guide/torn-prints) recommends a mode for each type of damage.
+</Tip>

@@ -2,18 +2,144 @@
 
 instances:
   - url: pininai.docs.buildwithfern.com
-title: Pinin ️ | Documentation
+title: Pinin | Documentation
 layout:
   searchbar-placement: header
   page-width: full
   tabs-placement: header
+navbar-links:
+  - type: minimal
+    text: Developer console
+    url: https://pinin.ai/developers/
+  - type: filled
+    text: Try Pinin free
+    url: https://pinin.ai
 navigation:
   - page: Welcome
     path: docs/pages/welcome.mdx
-  - section: Guides
+  - section: Getting Started
+    icon: fa-solid fa-rocket
     contents:
-      - page: Coming soon
-        path: docs/pages/guides-in-progress/coming-soon.mdx
+      - page: What is Pinin
+        path: docs/pages/getting-started/what-is-pinin.mdx
+        slug: what-is-pinin
+      - page: How It Works
+        path: docs/pages/getting-started/how-it-works.mdx
+        slug: how-it-works
+      - page: Supported Formats & Tips
+        path: docs/pages/getting-started/supported-formats.mdx
+        slug: supported-formats
+  - section: Features
+    icon: fa-solid fa-wand-magic-sparkles
+    contents:
+      - page: Restoration
+        path: docs/pages/features/restoration.mdx
+        slug: restoration
+      - page: Colorization
+        path: docs/pages/features/colorization.mdx
+        slug: colorization
+      - page: Enhancement
+        path: docs/pages/features/enhancement.mdx
+        slug: enhancement
+      - page: Batch Processing
+        path: docs/pages/features/batch-processing.mdx
+        slug: batch-processing
+      - page: Face Preservation
+        path: docs/pages/features/face-preservation.mdx
+        slug: face-preservation
+  - section: Restoration Guide
+    icon: fa-solid fa-book-open
+    contents:
+      - page: Torn & Ripped Prints
+        path: docs/pages/restoration-guide/torn-prints.mdx
+        slug: torn-prints
+      - page: Water & Flood Damage
+        path: docs/pages/restoration-guide/water-damage.mdx
+        slug: water-damage
+      - page: Mould & Mildew
+        path: docs/pages/restoration-guide/mould.mdx
+        slug: mould
+      - page: Faded Vintage Prints
+        path: docs/pages/restoration-guide/faded-vintage.mdx
+        slug: faded-vintage
+      - page: Ancestry & Family Photos
+        path: docs/pages/restoration-guide/ancestry-photos.mdx
+        slug: ancestry-photos
+      - page: Pixelated & Low-Res Photos
+        path: docs/pages/restoration-guide/pixelated.mdx
+        slug: pixelated
+      - page: Blurry & Soft Photos
+        path: docs/pages/restoration-guide/blurry.mdx
+        slug: blurry
+      - page: Wedding Photographs
+        path: docs/pages/restoration-guide/wedding-photos.mdx
+        slug: wedding-photos
+  - section: Pricing
+    icon: fa-solid fa-tags
+    contents:
+      - page: Plans Overview
+        path: docs/pages/pricing/plans.mdx
+        slug: plans
+      - page: Credit Packs
+        path: docs/pages/pricing/credit-packs.mdx
+        slug: credit-packs
+      - page: FAQ
+        path: docs/pages/pricing/faq.mdx
+        slug: faq
+  - section: API Reference
+    icon: fa-solid fa-code
+    slug: api-reference
+    contents:
+      - page: Overview
+        path: docs/pages/api/overview.mdx
+        slug: overview
+      - page: Authentication
+        path: docs/pages/api/authentication.mdx
+        slug: authentication
+      - section: Endpoints
+        slug: endpoints
+        contents:
+          - page: POST /restorations
+            path: docs/pages/api/endpoints/create-restoration.mdx
+            slug: create-restoration
+      - page: Modes
+        path: docs/pages/api/modes.mdx
+        slug: modes
+      - page: Webhooks
+        path: docs/pages/api/webhooks.mdx
+        slug: webhooks
+      - page: Rate Limits
+        path: docs/pages/api/rate-limits.mdx
+        slug: rate-limits
+      - page: Credits & Billing
+        path: docs/pages/api/credits-billing.mdx
+        slug: credits-billing
+      - page: Request Logs
+        path: docs/pages/api/request-logs.mdx
+        slug: request-logs
+      - page: Code Examples
+        path: docs/pages/api/code-examples.mdx
+        slug: code-examples
+  - section: Enterprise & Business
+    icon: fa-solid fa-building
+    slug: enterprise
+    contents:
+      - page: Business Use Cases
+        path: docs/pages/enterprise/business-use-cases.mdx
+        slug: business-use-cases
+      - page: White-Label
+        path: docs/pages/enterprise/white-label.mdx
+        slug: white-label
+      - page: Custom Models
+        path: docs/pages/enterprise/custom-models.mdx
+        slug: custom-models
+      - page: Volume Pricing
+        path: docs/pages/enterprise/volume-pricing.mdx
+        slug: volume-pricing
+  - page: Privacy & Security
+    icon: fa-solid fa-shield-halved
+    path: docs/pages/privacy-security.mdx
+    slug: privacy-security
   - changelog: docs/changelog
     title: Changelog
     slug: changelog

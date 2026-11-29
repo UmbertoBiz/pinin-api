@@ -1,0 +1,37 @@
+---
+title: Webhooks
+subtitle: Get notified when a restoration job settles
+description: Receive signed webhook notifications from the Pinin API when restoration jobs settle.
+---
+
+Instead of polling for job status, configure a webhook and Pinin sends a signed `POST` request to your endpoint when each job settles.
+
+## How delivery works
+
+| Behavior | Details |
+| --- | --- |
+| Trigger | Job settlement |
+| Method | `POST` |
+| Signature | Every delivery is signed so you can verify it came from Pinin |
+| Retries | Up to 6 retry attempts with exponential backoff |
+| Delivery log | Readable via the API |
+
+## Handle a webhook
+
+<Steps>
+  <Step title="Expose an HTTPS endpoint">
+    Create an endpoint on your server that accepts `POST` requests.
+  </Step>
+  <Step title="Verify the signature">
+    Verify the signature on every request before trusting its contents. Pinin's developer docs include a [webhook signature verification example in Node.js](https://pinin.ai/developers/docs/).
+  </Step>
+  <Step title="Respond quickly">
+    Return a `2xx` response as soon as you've received the event, and do any heavy processing asynchronously. Failed deliveries are retried with exponential backoff.
+  </Step>
+</Steps>
+
+## Best practices
+
+- **Make your handler idempotent.** Because failed deliveries are retried, your endpoint may receive the same event more than once.
+- **Check the delivery log** when debugging. The log is readable through the API.
+- **Pair webhooks with [request logs](/api-reference/request-logs)** to trace a job from submission to settlement.
